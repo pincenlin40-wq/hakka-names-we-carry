@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>客在心底的名字｜新加坡客家文化與語言保存之數位典藏研究</title>
+  <meta name="description" content="2026 年客家委員會「後生行世界客家實習計畫」新加坡成果網站：海外田野調查、李榮德人物專題、校園街訪、臺新客語互動教學實驗室、數位典藏與客家 AI 語音應用藍圖。">
+  <meta name="keywords" content="客在心底的名字,新加坡客家,客家文化,客語保存,數位典藏,臺灣四縣腔,新加坡大埔腔,後生行世界客家實習計畫,李榮德,茶陽會館,南洋客屬總會,客家AI語音">
+  <meta name="author" content="林品岑｜國立陽明交通大學百川學士學位學程">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#251e19">
+
+  <!-- Favicon (頁籤圖示) -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <!-- Open Graph / Social Sharing Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="客在心底的名字">
+  <meta property="og:title" content="客在心底的名字｜新加坡客家文化與語言保存之數位典藏研究">
+  <meta property="og:description" content="11 天新加坡實地田野、12 大交流場域、李榮德人物專題、臺新客語互動教學實驗室與本地 RAG 助教，完整記錄海外客家語言生命。">
+  <meta property="og:image" content="assets/images/sg-chayang-museum.jpg">
+  <meta property="og:image:alt" content="新加坡茶陽（大埔）會館客聚獅城文物館實地踏查主視覺">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="客在心底的名字｜新加坡客家文化與語言保存之數位典藏研究">
+  <meta name="twitter:description" content="以新加坡客家文化與語言為核心的數位典藏及互動學習平台。">
+  <meta name="twitter:image" content="assets/images/sg-chayang-museum.jpg">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "客在心底的名字｜新加坡客家文化與語言保存之數位典藏研究",
+      "alternateName": "The Hakka Names We Carry",
+      "inLanguage": ["zh-Hant", "en"],
+      "description": "2026 年客家委員會「後生行世界客家實習計畫」新加坡成果展示與數位典藏互動學習平台。",
+      "author": {
+        "@type": "Person",
+        "name": "林品岑"
+      }
+    }
+  </script>
+
+  <!-- Google Analytics 4 (GA4) & Optional Clarity Loader -->
+  <script src="data/analytics-config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.SITE_ANALYTICS_CONFIG || {};
+      var gaId = typeof cfg.gaMeasurementId === "string" ? cfg.gaMeasurementId.trim() : "";
+      var isValidGa = /^G-[A-Z0-9]+$/i.test(gaId) && gaId !== "G-XXXXXXXXXX";
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+
+      if (isValidGa) {
+        var gaScript = document.createElement("script");
+        gaScript.async = true;
+        gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gaId);
+        document.head.appendChild(gaScript);
+
+        window.gtag("js", new Date());
+        window.gtag("config", gaId, {
+          send_page_view: true,
+          debug_mode: Boolean(cfg.debugMode)
+        });
+      }
+
+      window.SiteAnalytics = {
+        enabled: isValidGa,
+        measurementId: isValidGa ? gaId : "",
+        track: function (eventName, params) {
+          var payload = Object.assign({ transport_type: "beacon" }, params || {});
+          if (isValidGa && typeof window.gtag === "function") {
+            window.gtag("event", eventName, payload);
+          }
+          if (cfg.debugMode) {
+            console.info("[SiteAnalytics]", eventName, payload);
+          }
+        }
+      };
+
+      var clarityId = typeof cfg.clarityProjectId === "string" ? cfg.clarityProjectId.trim() : "";
+      if (clarityId) {
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", clarityId);
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- ======================================================================
+       Site Masthead & Navigation
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="brand" type="button" data-page="home" aria-label="返回首頁">
+        <span class="brand-title" data-i18n="brandTitle">客在心底的名字</span>
+        <span class="brand-sub" data-i18n="brandSub">THE HAKKA NAMES WE CARRY</span>
+      </button>
+
+      <nav class="primary-nav" aria-label="主要導覽">
+        <button class="nav-item active" type="button" data-page="home" data-i18n="nav.home">首頁</button>
+        <button class="nav-item" type="button" data-page="about" data-i18n="nav.about">關於計畫</button>
+        <button class="nav-item" type="button" data-page="fieldwork" data-i18n="nav.fieldwork">田野紀錄</button>
+        <button class="nav-item" type="button" data-page="stories" data-i18n="nav.stories">人物故事</button>
+        <button class="nav-item" type="button" data-page="culture" data-i18n="nav.culture">文化與語言</button>
+        <button class="nav-item" type="button" data-page="archive" data-i18n="nav.archive">數位典藏</button>
+        <button class="nav-item" type="button" data-page="technology" data-i18n="nav.technology">科技與未來</button>
+      </nav>
+
+      <div class="header-controls">
+        <label class="sr-only" for="langSelector" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">語言切換</label>
+        <select id="langSelector" class="lang-select" aria-label="切換顯示語言">
+          <option value="zh-Hant">繁體中文</option>
+          <option value="en">English</option>
+          <option value="hak">客語（擴充中）</option>
+        </select>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">選單</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="行動版導覽">
+      <div class="mobile-nav-list">
+        <button class="nav-item active" type="button" data-page="home" data-i18n="nav.home">首頁</button>
+        <button class="nav-item" type="button" data-page="about" data-i18n="nav.about">關於計畫</button>
+        <button class="nav-item" type="button" data-page="fieldwork" data-i18n="nav.fieldwork">田野紀錄</button>
+        <button class="nav-item" type="button" data-page="stories" data-i18n="nav.stories">人物故事</button>
+        <button class="nav-item" type="button" data-page="culture" data-i18n="nav.culture">文化與語言</button>
+        <button class="nav-item" type="button" data-page="archive" data-i18n="nav.archive">數位典藏</button>
+        <button class="nav-item" type="button" data-page="technology" data-i18n="nav.technology">科技與未來</button>
+      </div>
+    </div>
+
+    <div id="langBanner" class="lang-banner" role="status">
+      <div class="container" id="langBannerText"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         PAGE 1: 首頁 Home
+         ==================================================================== -->
+    <section id="home" class="page-section active" aria-labelledby="home-title">
+      <div class="hero-cover">
+        <div class="hero-media">
+          <img src="assets/images/sg-chayang-museum.jpg" alt="新加坡茶陽（大埔）會館客聚獅城文物館實地踏查主視覺">
+        </div>
+        <div class="container hero-content">
+          <div class="hero-meta-bar">
+            <span data-i18n="hero.program">2026 年客家委員會「後生行世界客家實習計畫」成果展示</span>
+            <span data-i18n="hero.location">新加坡 SINGAPORE</span>
+            <span data-i18n="hero.period">2026/08/11 – 2026/08/21</span>
+          </div>
+
+          <div class="hero-layout">
+            <div>
+              <h1 id="home-title" class="hero-title" data-i18n="hero.title">客在心底的名字</h1>
+              <div class="hero-en-title" data-i18n="hero.enTitle">The Hakka Names We Carry</div>
+              <p class="hero-subtitle" data-i18n="hero.subtitle">
+                新加坡客家文化與語言保存之數位典藏研究。從百年會館、校園街頭到長輩歌聲，記錄海外客家社群的語言生命，並探索數位典藏與 AI 延續文化的路徑。
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn--paper" type="button" data-page="fieldwork" data-i18n="hero.ctaPrimary">展開田野紀錄</button>
+                <button class="btn btn--ghost-light" type="button" data-page="archive" data-i18n="hero.ctaSecondary">瀏覽數位典藏</button>
+              </div>
+            </div>
+
+            <aside class="hero-ledger" aria-label="實習計畫檔案摘要">
+              <div class="hero-ledger-title">FIELD RESEARCH DOSSIER</div>
+              <dl>
+                <div class="hero-ledger-row">
+                  <dt>計畫名稱</dt>
+                  <dd>新加坡客語料庫建置與客家文化教育設計推廣計畫</dd>
+                </div>
+                <div class="hero-ledger-row">
+                  <dt>實習地點</dt>
+                  <dd>新加坡（Singapore）</dd>
+                </div>
+                <div class="hero-ledger-row">
+                  <dt>實習期間</dt>
+                  <dd>2026/08/11 – 2026/08/21（共 11 天完整日誌紀錄）</dd>
+                </div>
+                <div class="hero-ledger-row">
+                  <dt>交流對象</dt>
+                  <dd>NUS（康豹講座、黃賢強教授）、駐新加坡臺北代表處、南洋客屬總會、茶陽（大埔）／應和／豐永大／豐順會館、客韻團、華星合唱團、望海大伯公與旅外僑團</dd>
+                </div>
+                <div class="hero-ledger-row">
+                  <dt>官方社群</dt>
+                  <dd><a class="ledger-social-link" href="https://www.instagram.com/hakka_in_my_heart/" target="_blank" rel="noopener noreferrer">Instagram @hakka_in_my_heart ↗</a></dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-Step Narrative Journey Strip -->
+      <div class="journey-strip" aria-label="網站敘事閱讀路徑">
+        <div class="container">
+          <div id="journeySteps" class="journey-steps"></div>
+        </div>
+      </div>
+
+      <!-- Home Block 1: Editorial Introduction -->
+      <div class="editorial-block">
+        <div class="container editorial-asymmetric">
+          <div>
+            <span class="eyebrow">EDITORIAL NOTE</span>
+            <h2 class="section-title">不只是實習紀錄，而是一座持續生長的文化檔案</h2>
+          </div>
+          <div>
+            <p class="lead">
+              2026 年 8 月，我們參與客家委員會「後生行世界客家實習計畫」，前進新加坡展開為期 11 天的海外田野調查。在華語、英語、馬來語與多種漢語方言交織的城市裡，我們追問：客家話今天在哪裡被使用？老一輩如何守護語言？年輕世代又如何看待自己的客家記憶？
+            </p>
+            <p class="muted">
+              本網站依循「緣起、田野足跡、人物故事、語言文化觀察、數位典藏、科技與未來」的敘事結構編排，完整呈現從實地踏查、人物深訪、校園街訪到數位保存與 AI 應用探索的歷程，並設計為可隨後續研究與授權素材不斷更新的長期文化平台。
+            </p>
+            <div style="margin-top:20px;">
+              <button class="text-link" type="button" data-page="about">閱讀完整計畫動機與研究架構 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Home Block 2: Alternating Editorial Spreads (實習精華) -->
+      <div class="editorial-block editorial-block--tinted">
+        <div class="container">
+          <div class="section-heading-row">
+            <div>
+              <span class="eyebrow">FIELD HIGHLIGHTS</span>
+              <h2 class="section-title">實習精華：從會館、校園到歌聲的三個切面</h2>
+            </div>
+            <button class="text-link" type="button" data-page="fieldwork">查看完整 11 天時間軸 →</button>
+          </div>
+
+          <div class="spread-list">
+            <article class="spread-row">
+              <div class="spread-visual">
+                <img src="assets/images/sg-chayang-exhibition.jpg" alt="新加坡茶陽（大埔）會館 165 周年特展導覽實拍">
+                <div class="photo-caption">
+                  <span>新加坡茶陽（大埔）會館 165 周年「客聚獅城」特展導覽</span>
+                  <span>2026/08/19 實拍</span>
+                </div>
+              </div>
+              <div class="spread-copy">
+                <div class="chapter-index">01</div>
+                <h3>走入百年會館、大學校園、社區合唱團與歷史古蹟的 11 天多軸田野</h3>
+                <p>
+                  自 8 月 11 日至 8 月 21 日，團隊完整紀錄 11 天實習日誌：串聯新加坡國立大學（康豹講座、黃賢強教授）、駐新加坡臺北代表處（吳文齡副代表）、土生華人博物館、聖淘沙、南洋客屬總會、新加坡華族文化中心、文禮「華星合唱團」、茶陽（大埔）會館、豐永大公會三邑樓、望海大伯公與豐順會館，並於 NUS 展開臺灣鳳梨酥文化街訪實驗。
+                </p>
+                <button class="text-link" type="button" data-page="fieldwork">進入田野紀錄與交流場域 →</button>
+              </div>
+            </article>
+
+            <article class="spread-row spread-row--reverse">
+              <div class="spread-visual">
+                <img src="assets/images/sg-lee-wing-tuck.jpg" alt="茶陽（大埔）會館客韻團團長李榮德先生專訪實拍獨照">
+                <div class="photo-caption">
+                  <span>茶陽（大埔）會館客韻團團長李榮德先生深度專訪</span>
+                  <span>2026/08/19 實拍</span>
+                </div>
+              </div>
+              <div class="spread-copy">
+                <div class="chapter-index">02</div>
+                <h3>《李榮德專題》與跨世代客家推手訪談</h3>
+                <p>
+                  聚焦人物專訪主軸，深入記錄茶陽（大埔）會館客韻團團長李榮德的客家家庭記憶、新加坡多元方言環境下的語言互動、參與方言節目推廣與疫情期間客語宣導的公共投入，並串聯黃賢強教授、吳文齡副代表、黃福生總務、客語教師與華星合唱團等跨界推手故事。
+                </p>
+                <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;">
+                  <button class="text-link" type="button" data-page="stories">閱讀李榮德專題與受訪者故事 →</button>
+                  <a class="text-link" href="https://hakkanews.tw/2026/11/30/315207/" target="_blank" rel="noopener noreferrer">閱讀《客新聞》正式報導 ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="spread-row">
+              <div class="spread-visual">
+                <img src="assets/images/sg-nus-campus.jpg" alt="新加坡國立大學 NUS 校園田野交流實拍">
+                <div class="photo-caption">
+                  <span>新加坡國立大學（NUS）學術交流、街訪與客語教學研究</span>
+                  <span>2026/08/18 實拍</span>
+                </div>
+              </div>
+              <div class="spread-copy">
+                <div class="chapter-index">03</div>
+                <h3>讓聲音留下來：台新客語差異實驗室與 AI 藍圖</h3>
+                <p>
+                  面對海外客語流失的迫切性，我們將實地蒐集之《客家話基礎會話課程》13 筆臺灣四縣腔與新加坡大埔腔語料轉化為互動差異卡、自動出題測驗與本地 RAG 助教，並規劃未來語音資料庫與 AI 應用藍圖。
+                </p>
+                <button class="text-link" type="button" data-page="culture">進入台新客語差異互動教學實驗室 →</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Home Block 2.5: Featured Summary Documentary Film -->
+      <div class="editorial-block editorial-block--bordered">
+        <div class="container">
+          <div class="section-heading-row">
+            <div>
+              <span class="eyebrow">DOCUMENTARY FILM · 實習成果總覽影片</span>
+              <h2 class="section-title">2026 後生行世界客家實習計畫：新加坡成果影片</h2>
+            </div>
+            <a class="text-link" href="https://youtu.be/wRY3OhJgvZ8" target="_blank" rel="noopener noreferrer">前往 YouTube 觀看完整影片 ↗</a>
+          </div>
+          <div class="modal-media" style="margin-bottom:14px;">
+            <iframe src="https://www.youtube.com/embed/wRY3OhJgvZ8" title="2026後生行世界客家實習計畫《客在心底的名字》新加坡成果影片" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p class="muted" style="font-size:var(--text-xs);">
+            影片來源：YouTube 官方成果影片（<a href="https://youtu.be/wRY3OhJgvZ8" target="_blank" rel="noopener noreferrer">youtu.be/wRY3OhJgvZ8</a>）；另備份原始高畫質檔於 <a href="https://drive.google.com/file/d/1hwwd3hTPlBjMdibbmxmNRbGyuReBjc63/view" target="_blank" rel="noopener noreferrer">Google Drive</a>。
+          </p>
+        </div>
+      </div>
+
+      <!-- Home Block 3: Curated Photography Mosaic (精選影像) -->
+      <div class="editorial-block">
+        <div class="container">
+          <div class="section-heading-row">
+            <div>
+              <span class="eyebrow">SELECTED PHOTOGRAPHY · 官方社群 @hakka_in_my_heart</span>
+              <h2 class="section-title">精選實拍影像（點選可放大檢視）</h2>
+            </div>
+            <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+              <a class="text-link" href="https://www.instagram.com/hakka_in_my_heart/" target="_blank" rel="noopener noreferrer">追蹤 Instagram @hakka_in_my_heart ↗</a>
+              <button class="text-link" type="button" data-page="archive">開啟完整數位典藏檢索 →</button>
+            </div>
+          </div>
+          <div id="homePhotoMosaic" class="photo-mosaic"></div>
+        </div>
+      </div>
+
+      <!-- Home Block 4: Pull Quote & Editorial Directory -->
+      <div class="editorial-block editorial-block--sand">
+        <div class="container">
+          <blockquote class="pull-quote">
+            「當語言逐漸淡出街頭，每一段訪談、每一首客韻團的歌、每一個仍被記得的稱呼，都是海外客家人寫在心底的名字。」
+            <footer>2026 新加坡海外實習田野手記・《客在心底的名字》策展引言</footer>
+          </blockquote>
+
+          <div style="margin-top:44px;">
+            <div class="section-heading-row" style="margin-bottom:20px;">
+              <div>
+                <span class="eyebrow">SITE INDEX</span>
+                <h2 class="section-title">全站章節導覽</h2>
+              </div>
+            </div>
+            <div class="toc-grid">
+              <button class="toc-cell" type="button" data-page="about">
+                <div>
+                  <span class="toc-num">01</span>
+                  <h3>關於計畫 About</h3>
+                  <p>計畫背景、研究動機、實習目標、團隊分工與研究方向。</p>
+                </div>
+                <span class="text-link">前往閱讀 →</span>
+              </button>
+              <button class="toc-cell" type="button" data-page="fieldwork">
+                <div>
+                  <span class="toc-num">02</span>
+                  <h3>田野紀錄 Fieldwork</h3>
+                  <p>8/11 至 8/21 完整 11 日時間軸、12 大交流機構與 NUS 鳳梨酥街訪。</p>
+                </div>
+                <span class="text-link">前往閱讀 →</span>
+              </button>
+              <button class="toc-cell" type="button" data-page="stories">
+                <div>
+                  <span class="toc-num">03</span>
+                  <h3>人物故事 Stories</h3>
+                  <p>李榮德六大主題深度專題、訪談影音槽位、逐字稿與受訪名錄。</p>
+                </div>
+                <span class="text-link">前往閱讀 →</span>
+              </button>
+              <button class="toc-cell" type="button" data-page="culture">
+                <div>
+                  <span class="toc-num">04</span>
+                  <h3>文化與語言 Culture</h3>
+                  <p>六大新加坡客家文化觀察、台新客語比較架構、詞彙表與客家音樂。</p>
+                </div>
+                <span class="text-link">前往閱讀 →</span>
+              </button>
+              <button class="toc-cell" type="button" data-page="archive">
+                <div>
+                  <span class="toc-num">05</span>
+                  <h3>數位典藏 Archive</h3>
+                  <p>整合照片、影片、語音、詞彙與文字報導的多維度分類搜尋系統。</p>
+                </div>
+                <span class="text-link">前往檢索 →</span>
+              </button>
+              <button class="toc-cell" type="button" data-page="technology">
+                <div>
+                  <span class="toc-num">06</span>
+                  <h3>科技與未來 Technology</h3>
+                  <p>明確區分已完成平台技術與未來 AI 語音資料庫、ASR／TTS 與 RAG 規劃。</p>
+                </div>
+                <span class="text-link">前往檢視 →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 2: 關於計畫 About
+         ==================================================================== -->
+    <section id="about" class="page-section" aria-labelledby="about-title">
+      <div class="container">
+        <header class="chapter-header">
+          <div class="chapter-grid">
+            <div>
+              <span class="eyebrow" data-i18n="chapters.about.eyebrow">01 · ABOUT THE PROJECT</span>
+              <h2 id="about-title" class="chapter-title" data-i18n="chapters.about.title">關於計畫</h2>
+              <div class="chapter-en" data-i18n="chapters.about.en">Why Singapore, and Why Now</div>
+            </div>
+            <p class="chapter-lead">
+              2026 年客家委員會「後生行世界客家實習計畫」下之海外專題研究，聚焦新加坡客家社群在多元語言社會中的歷史延續、當代處境與數位保存方法。
+            </p>
+          </div>
+        </header>
+
+        <div class="editorial-two-col">
+          <div>
+            <span class="eyebrow">BACKGROUND</span>
+            <h2 class="section-title" style="margin-bottom:16px;">計畫背景與為什麼是新加坡</h2>
+            <p>
+              新加坡是東南亞極具代表性的多族群、多語言城市國家，自十九世紀以來即匯聚來自梅縣、大埔、惠州、豐順等地的客家先民，建立起南洋客屬總會、應和會館、茶陽大埔會館等深具歷史底蘊的宗鄉組織。
+            </p>
+            <p>
+              然而，在當代以英語與華語為主軸的雙語教育環境下，包括客家話在內的漢語方言正面臨跨世代傳承的轉折點。走進新加坡，不僅能看見海外客家社群百年累積的文化韌性，更能近距離觀察客家語言在與英語、華語、馬來語、閩南話及廣東話接觸時的演變與保存挑戰。
+            </p>
+          </div>
+
+          <div>
+            <span class="eyebrow">MOTIVATION</span>
+            <h2 class="section-title" style="margin-bottom:16px;">研究動機與平台定位</h2>
+            <p>
+              海外實習若僅停留在參訪心得或一次性簡報，珍貴的訪談聲音與場域記憶很容易隨時間散佚。本計畫以「新加坡客語料庫建置與客家文化教育設計推廣計畫」為核心，將 2026 年 8 月 11 日至 8 月 21 日的 11 天完整實地田野日誌，轉化為結構清晰、可檢索、且能長期更新的開放數位典藏與互動學習平台。
+            </p>
+            <p>
+              我們期盼透過細緻的田野敘事與數位科技思維，為未來投入新加坡客語語料整理與 AI 輔助語言保存建立可靠的第一步。
+            </p>
+          </div>
+        </div>
+
+        <div class="editorial-block editorial-block--bordered" style="margin-top:48px;">
+          <div class="editorial-asymmetric">
+            <div>
+              <span class="eyebrow">OBJECTIVES & METHODS</span>
+              <h2 class="section-title">實習目標與研究方向</h2>
+              <p class="muted" style="margin-top:12px;">
+                結合人文田野調查的溫度與數位典藏的結構紀律，確保每筆資料皆可追溯來源、人物與場域脈絡。
+              </p>
+            </div>
+            <ol class="numbered-list">
+              <li>
+                <span class="num">01</span>
+                <div>
+                  <h4>海外田野調查與會館文化踏查</h4>
+                  <p>實際走訪南洋客屬總會、應和會館、茶陽大埔會館、駐新加坡台北代表處與新加坡國立大學，理解海外客家社群的歷史根基與當代組織運作。</p>
+                </div>
+              </li>
+              <li>
+                <span class="num">02</span>
+                <div>
+                  <h4>人物深度訪談與校園街頭訪談</h4>
+                  <p>規劃李榮德先生深度專題，並訪談學界教授、會館秘書、客韻團成員與客語教師；同步於 8/11 與 8/18 在 NUS 周邊執行街訪，捕捉多元世代觀點。</p>
+                </div>
+              </li>
+              <li>
+                <span class="num">03</span>
+                <div>
+                  <h4>新加坡客家文化與語言現象觀察</h4>
+                  <p>系統梳理新加坡客語使用情境、多方言互動、台新客語差異、客家音樂傳承與文化認同等六大面向，堅持以實地紀錄為本、不臆測數據。</p>
+                </div>
+              </li>
+              <li>
+                <span class="num">04</span>
+                <div>
+                  <h4>數位典藏建置與 AI 科技應用探索</h4>
+                  <p>建立可分類檢索的影音與文字典藏架構，並規劃未來客語語音資料庫、語音辨識（ASR）、語音生成（TTS）與 RAG 知識檢索的研究藍圖。</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="editorial-block editorial-block--bordered">
+          <div class="section-heading-row">
+            <div>
+              <span class="eyebrow">RESEARCH TEAM &amp; SOCIAL CHANNEL</span>
+              <h2 class="section-title">團隊分工與官方紀錄帳號</h2>
+            </div>
+            <a class="btn btn--outline btn--sm" href="https://www.instagram.com/hakka_in_my_heart/" target="_blank" rel="noopener noreferrer">前往 Instagram @hakka_in_my_heart ↗</a>
+          </div>
+          <div id="teamGrid" class="team-grid"></div>
+          <div class="editorial-note" style="margin-top:20px;">
+            <strong>官方社群紀實引用：</strong>本計畫之新加坡田野貼文、圖文紀錄與花絮同步發佈於官方 Instagram 帳號 <a href="https://www.instagram.com/hakka_in_my_heart/" target="_blank" rel="noopener noreferrer">@hakka_in_my_heart</a>，作為本數位典藏網站之延伸敘事窗口。
+          </div>
+        </div>
+
+        <div class="next-chapter">
+          <div>
+            <span class="eyebrow">NEXT CHAPTER</span>
+            <h3 style="margin-top:6px;">02 · 我們去了哪些地方？</h3>
+          </div>
+          <button class="btn btn--primary" type="button" data-page="fieldwork">前往田野紀錄 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 3: 田野紀錄 Fieldwork
+         ==================================================================== -->
+    <section id="fieldwork" class="page-section" aria-labelledby="fieldwork-title">
+      <div class="container">
+        <header class="chapter-header">
+          <div class="chapter-grid">
+            <div>
+              <span class="eyebrow" data-i18n="chapters.fieldwork.eyebrow">02 · FIELDWORK</span>
+              <h2 id="fieldwork-title" class="chapter-title" data-i18n="chapters.fieldwork.title">田野紀錄</h2>
+              <div class="chapter-en" data-i18n="chapters.fieldwork.en">Eleven Days Across Singapore · 2026/08/11 – 08/21</div>
+            </div>
+            <p class="chapter-lead">
+              依時間軸梳理 2026 年 8 月在新加坡的實地足跡，涵蓋學術交流、官方拜會、宗鄉會館踏查、社團訪談與新加坡國立大學周邊街訪。
+            </p>
+          </div>
+        </header>
+
+        <!-- Timeline -->
+        <div>
+          <div class="section-heading-row">
+            <div>
+              <span class="eyebrow">INTERNSHIP TIMELINE</span>
+              <h2 class="section-title">實習行程時間軸</h2>
+            </div>
+            <div id="timelineFilters" class="filter-bar" style="margin-bottom:0;" aria-label="篩選實習行程類型">
+              <button class="filter-chip active" type="button" data-tl-filter="all">全部行程（11 天）</button>
+              <button class="filter-chip" type="button" data-tl-filter="學術與街訪">學術與街訪</button>
+              <button class="filter-chip" type="button" data-tl-filter="官方拜會">官方拜會</button>
+              <button class="filter-chip" type="button" data-tl-filter="會館交流">會館交流</button>
+              <button class="filter-chip" type="button" data-tl-filter="社團與客語教學">社團與客語教學</button>
+              <button class="filter-chip" type="button" data-tl-filter="文化與地景踏查">文化與地景踏查</button>
+            </div>
+          </div>
+
+          <div id="timelineList" class="timeline"></div>
+
+          <div class="editorial-note" style="margin-top:28px;">
+            <strong>完整日誌整合說明：</strong>上述時間軸已完整整合「04 團體專案－客在新底的名字」2026/08/11 至 2026/08/21 共 11 份官方實習工作日誌與現場實拍影像，所有行程節點、交流對話與反思皆可追溯原始日誌檔案。
+          </div>
+        </div>
+
+        <!-- Core Institutions & Cultural Sites -->
+        <div class="editorial-block editorial-block--bordered" style="margin-top:48px;">
+          <div class="section-heading-row">
+            <div>
+              <span class="eyebrow">INSTITUTIONS &amp; CULTURAL SITES</span>
+              <h2 class="section-title">主要交流對象與文化場域（12 大機構與場域）</h2>
+            </div>
+          </div>
+          <div id="institutionList" class="institution-list"></div>
+        </div>
+
+        <!-- Physical Site Visits -->
+        <div class="editorial-block editorial-block--bordered">
+          <div class="section-heading-row">
+            <div>
+              <span class="eyebrow">FIELD VISITS · 空間、藝文與信仰飲食踏查</span>
+              <h2 class="section-title">文化場域參觀紀錄（文物館・三邑樓・合唱團・古蹟與飲食）</h2>
+            </div>
+          </div>
+          <div id="siteVisitsGrid" class="stories-grid"></div>
+        </div>
+
+        <!-- Street Interviews (8/11 & 8/18 NUS) -->
+        <div class="editorial-block editorial-block--bordered">
+          <div class="street-box">
+            <div class="section-heading-row" style="margin-bottom:16px;">
+              <div>
+                <span class="eyebrow">STREET INTERVIEWS · 08/11 &amp; 08/18</span>
+                <h2 class="section-title">新加坡國立大學（NUS）周邊街頭訪談紀錄</h2>
+              </div>
+              <span class="badge badge--pending">實錄剪輯與逐字稿整理中</span>
+            </div>
+            <p id="streetInterviewIntro" class="muted"></p>
+            <div id="streetThemes" class="street-themes"></div>
+            <div class="editorial-note">
+              <strong>資料誠實聲明：</strong>本區嚴格遵守研究倫理與事實原則。未完成整理與同意公開授權之受訪者個別回答、逐字稿引文及比例統計，一律不以推估或範例文字替代，待正式素材整理完成後將同步上架至本區與「數位典藏」。
+            </div>
+          </div>
+        </div>
+
+        <div class="next-chapter">
+          <div>
+            <span class="eyebrow">NEXT CHAPTER</span>
+            <h3 style="margin-top:6px;">03 · 我們遇見了哪些人、聽見了哪些故事？</h3>
+          </div>
+          <button class="btn btn--primary" type="button" data-page="stories">前往人物故事 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 4: 人物故事 Stories
+         ==================================================================== -->
+    <section id="stories" class="page-section" aria-labelledby="stories-title">
+      <div class="container">
+        <header class="chapter-header">
+          <div class="chapter-grid">
+            <div>
+              <span class="eyebrow" data-i18n="chapters.stories.eyebrow">03 · STORIES</span>
+              <h2 id="stories-title" class="chapter-title" data-i18n="chapters.stories.title">人物故事</h2>
+              <div class="chapter-en" data-i18n="chapters.stories.en">Voices &amp; Living Memories</div>
+            </div>
+            <p class="chapter-lead">
+              每一個受訪者的生命軌跡，都是一部活生生的海外客家語言史。本區以《李榮德專題》為核心長篇企劃，並串聯新加坡學界、會館、客韻團與街頭受訪者的多元聲音。
+            </p>
+          </div>
+        </header>
+
+        <!-- Featured Portrait Spread: 李榮德專題 -->
+        <article class="feature-story" aria-labelledby="featured-lee-title">
+          <aside class="feature-portrait">
+            <div class="portrait-frame" id="featuredPortraitTrigger" role="button" tabindex="0" aria-label="放大檢視李榮德團長專訪實拍獨照">
+              <img id="featuredPortraitImg" src="assets/images/sg-lee-wing-tuck.jpg" alt="茶陽（大埔）會館客韻團團長李榮德先生專訪實拍獨照">
+            </div>
+            <div class="photo-caption" style="border:1px solid var(--line-subtle);border-top:0;">
+              <span>李榮德團長專訪實拍（2026/08/19）</span>
+              <span>點選放大</span>
+            </div>
+            <div class="portrait-ledger">
+              <div><span>專題受訪者</span><strong>李榮德</strong></div>
+              <div><span>現任職務</span><strong>茶陽（大埔）會館 客韻團團長</strong></div>
+              <div><span>訪談地點</span><strong>新加坡</strong></div>
+              <div><span>已刊登報導</span><strong><a href="https://hakkanews.tw/2026/11/30/315207/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-brown);">《客新聞》2026/11/30 ↗</a></strong></div>
+              <div><span>專題狀態</span><strong id="featuredTranscriptStatus">已刊登《客新聞》・逐字稿核校中</strong></div>
+            </div>
+          </aside>
+
+          <div>
+            <span class="eyebrow">FEATURED PROFILE · 人物深度專題（已刊登於《客新聞 Hakka News》）</span>
+            <h2 id="featured-lee-title" class="section-title" style="margin-top:8px;">李榮德：在多元方言城市裡，以節目、宣導與歌聲延續客家話</h2>
+            <p id="featuredLead" class="lead" style="margin-top:14px;"></p>
+            <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+              <a class="btn btn--primary btn--sm" href="https://hakkanews.tw/2026/11/30/315207/" target="_blank" rel="noopener noreferrer">前往《客新聞》閱讀林品岑撰寫之完整專題報導 ↗</a>
+            </div>
+
+            <div class="story-tabs" role="tablist" aria-label="李榮德專題內容分頁">
+              <button class="story-tab active" type="button" role="tab" aria-selected="true" data-story-tab="article">六大主題整理文章</button>
+              <button class="story-tab" type="button" role="tab" aria-selected="false" data-story-tab="media">訪談影片與照片</button>
+              <button class="story-tab" type="button" role="tab" aria-selected="false" data-story-tab="transcript">逐字稿與原音紀錄</button>
+            </div>
+
+            <div id="story-panel-article" class="story-panel active" role="tabpanel">
+              <div id="featuredChapters" class="chapter-outline-list"></div>
+            </div>
+
+            <div id="story-panel-media" class="story-panel" role="tabpanel">
+              <div id="featuredMediaContainer"></div>
+            </div>
+
+            <div id="story-panel-transcript" class="story-panel" role="tabpanel">
+              <div class="media-slot-box">
+                <h4>李榮德訪談逐字稿與原音對照區</h4>
+                <p>
+                  本區設計用於呈現經受訪者確認與核校後之訪談逐字稿及時間碼索引。為確保口述歷史之真實性，目前僅保留六大訪談段落之結構索引，待逐字稿完成核對後直接於 <code>data/site-data.js</code> 填入原文。
+                </p>
+                <div id="featuredTranscriptList" class="transcript-block"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Other Interviewees by Category -->
+        <div class="editorial-block editorial-block--bordered" style="margin-top:48px;">
+          <div class="section-heading-row">
+            <div>
+              <span class="eyebrow">VOICES DIRECTORY</span>
+              <h2 class="section-title">其他受訪者與交流人物分類</h2>
+            </div>
+            <div id="storyFilters" class="filter-bar" style="margin-bottom:0;" aria-label="依受訪者分類篩選">
+              <button class="filter-chip active" type="button" data-story-filter="all">全部受訪者</button>
+              <button class="filter-chip" type="button" data-story-filter="客語推廣與藝術">客語推廣與藝術</button>
+              <button class="filter-chip" type="button" data-story-filter="客家會館與僑團代表">客家會館與僑團代表</button>
+              <button class="filter-chip" type="button" data-story-filter="官方與學界交流">官方與學界交流</button>
+              <button class="filter-chip" type="button" data-story-filter="街訪聲音">街訪聲音</button>
+            </div>
+          </div>
+
+          <div id="storiesGrid" class="stories-grid"></div>
+        </div>
+
+        <div class="next-chapter">
+          <div>
+            <span class="eyebrow">NEXT CHAPTER</span>
+            <h3 style="margin-top:6px;">04 · 我們發現了什麼文化與語言現象？</h3>
+          </div>
+          <button class="btn btn--primary" type="button" data-page="culture">前往文化與語言研究 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 5: 文化與語言 Culture
+         ==================================================================== -->
+    <section id="culture" class="page-section" aria-labelledby="culture-title">
+      <div class="container">
+        <header class="chapter-header">
+          <div class="chapter-grid">
+            <div>
+              <span class="eyebrow" data-i18n="chapters.culture.eyebrow">04 · CULTURE &amp; LANGUAGE</span>
+              <h2 id="culture-title" class="chapter-title" data-i18n="chapters.culture.title">文化與語言</h2>
+              <div class="chapter-en" data-i18n="chapters.culture.en">Language Contact, Music &amp; Identity</div>
+            </div>
+            <p class="chapter-lead">
+              從新加坡多語社會的語言接觸現象切入，系統分類六大觀察主題，並建立新加坡與台灣客語詞彙並置紀錄表與客家音樂文化脈絡。
+            </p>
+          </div>
+        </header>
+
+        <!-- 6 Cultural & Linguistic Observation Themes -->
+        <div>
+          <div class="section-heading-row">
+            <div>
+              <span class="eyebrow">SIX RESEARCH DIMENSIONS</span>
+              <h2 class="section-title">新加坡客家文化與語言六大觀察</h2>
+            </div>
+            <div id="cultureFilters" class="filter-bar" style="margin-bottom:0;" aria-label="依文化研究面向篩選">
+              <button class="filter-chip active" type="button" data-culture-filter="all">全部面向</button>
+              <button class="filter-chip" type="button" data-culture-filter="語言現況">語言現況</button>
+              <button class="filter-chip" type="button" data-culture-filter="語音與詞彙">語音與詞彙</button>
+              <button class="filter-chip" type="button" data-culture-filter="台新對照">台新對照</button>
+              <button class="filter-chip" type="button" data-culture-filter="語言接觸">語言接觸</button>
+              <button class="filter-chip" type="button" data-culture-filter="音樂與社團">音樂與社團</button>
+              <button class="filter-chip" type="button" data-culture-filter="文化認同">文化認同</button>
+            </div>
+          </div>
+
+          <div id="cultureGrid" class="culture-grid"></div>
+        </div>
+
+        <!-- AI-Driven Taiwan vs Singapore Hakka Teaching Lab -->
+        <div class="editorial-block editorial-block--bordered" style="margin-top:48px;">
+          <div class="section-heading-row">
+            <div>
+              <span class="eyebrow">INTERACTIVE TEACHING LAB · 《客家話基礎會話課程》實地彙整語料</span>
+              <h2 class="section-title">台灣四縣腔 vs 新加坡大埔腔：互動差異教學實驗室</h2>
+            </div>
+            <span class="badge badge--done">已匯入 13 筆實地會話對照語料</span>
+          </div>
+
+          <div id="corpusStatsStrip" class="corpus-stats-strip"></div>
+
+          <div class="lab-mode-bar">
+            <div class="lab-view-tabs" role="tablist" aria-label="教學成果檢視模式">
+              <button class="lab-view-tab active" type="button" role="tab" aria-selected="true" data-lab-view="cards">互動差異卡</button>
+              <button class="lab-view-tab" type="button" role="tab" aria-selected="false" data-lab-view="table">完整對照表</button>
+              <button class="lab-view-tab" type="button" role="tab" aria-selected="false" data-lab-view="quiz">智慧互動測驗</button>
+            </div>
+
+            <div id="labCardToolbar" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <input id="lexiconSearch" class="input-control" type="search" placeholder="搜尋華文、客語或拼音（例：阿公、回家、xiau）" style="min-width:220px;">
+              <select id="corpusUnitFilter" class="input-control" aria-label="依會話單元篩選">
+                <option value="all">全部單元</option>
+                <option value="人稱與時間">人稱與時間</option>
+                <option value="家族與親屬稱謂">家族與親屬稱謂</option>
+                <option value="生活問候與會話">生活問候與會話</option>
+                <option value="情緒與動作表達">情緒與動作表達</option>
+              </select>
+              <select id="corpusDiffFilter" class="input-control" aria-label="依差異類型篩選">
+                <option value="all">全部差異類型</option>
+                <option value="詞彙與稱謂差異">詞彙與稱謂差異</option>
+                <option value="聲韻與聲調差異">聲韻與聲調差異</option>
+              </select>
+              <button id="toggleSelfTestBtn" class="btn btn--outline btn--sm" type="button">開啟遮字自測</button>
+            </div>
+          </div>
+
+          <!-- View 1: Interactive Comparison Cards -->
+          <div id="lab-panel-cards">
+            <div id="compareCardsGrid" class="compare-grid"></div>
+          </div>
+
+          <!-- View 2: Full Structured Table -->
+          <div id="lab-panel-table" hidden>
+            <div class="lexicon-table-wrap">
+              <table class="lexicon-table">
+                <thead>
+                  <tr>
+                    <th scope="col">編號</th>
+                    <th scope="col">華文</th>
+                    <th scope="col">課程單元</th>
+                    <th scope="col">台灣四縣腔（漢字／拼音）</th>
+                    <th scope="col">新加坡大埔腔（漢字／拼音）</th>
+                    <th scope="col">差異診斷與核校狀態</th>
+                  </tr>
+                </thead>
+                <tbody id="lexiconTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- View 3: Adaptive Quiz Engine -->
+          <div id="lab-panel-quiz" hidden>
+            <div class="quiz-lab-box">
+              <div class="quiz-header-row">
+                <div>
+                  <span class="eyebrow">CORPUS-DRIVEN PRACTICE</span>
+                  <h3 style="font-size:1.35rem;margin-top:4px;">台新客語差異互動測驗（每回隨機 5 題）</h3>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <select id="quizModeSelect" class="input-control" aria-label="選擇測驗模式">
+                    <option value="sg-from-zh">模式一：看華文選新加坡大埔腔</option>
+                    <option value="sg-from-tw">模式二：看台灣四縣腔配新加坡大埔腔</option>
+                    <option value="pinyin-match">模式三：看拼音辨識詞彙與腔調</option>
+                  </select>
+                  <button id="quizRestartBtn" class="btn btn--outline btn--sm" type="button">重新抽題</button>
+                </div>
+              </div>
+              <div class="quiz-progress-track">
+                <div id="quizProgressFill" class="quiz-progress-fill"></div>
+              </div>
+              <div id="quizStage"></div>
+            </div>
+          </div>
+
+          <div class="editorial-note" style="margin-top:20px;">
+            <strong>語料來源說明：</strong>以上 13 筆對照資料皆取自研究團隊於新加坡實地蒐集之《客家話基礎會話課程》表格，完整對照臺灣四縣腔與新加坡大埔腔用字、拼音與差異解析。
+          </div>
+        </div>
+
+        <!-- Hakka Music Spotlight -->
+        <div class="editorial-block editorial-block--bordered">
+          <div class="spread-row">
+            <div class="spread-visual">
+              <img src="assets/images/sg-chayang-museum.jpg" alt="新加坡茶陽（大埔）會館文化展示空間實拍">
+              <div class="photo-caption">
+                <span>新加坡茶陽（大埔）會館與客韻團文化空間實拍</span>
+                <span>08/19 實拍紀錄</span>
+              </div>
+            </div>
+            <div class="spread-copy">
+              <span class="eyebrow">HAKKA MUSIC &amp; COMMUNITY</span>
+              <h3 style="margin-top:8px;">歌聲作為語言的容器：新加坡客韻團</h3>
+              <p>
+                在多語競爭的城市環境裡，歌唱往往比課堂講授更能跨越世代隔閡。透過 8 月 19 日與茶陽大埔會館、新加坡客韻團及客語老師的交流，我們看見客家歌謠如何凝聚成員情感、保留語音聲調之美，並提供年輕世代重新親近客家文化的起點。
+              </p>
+              <p class="muted">
+                後續將依授權進度，於數位典藏區上架排練剪影、歌曲介紹與原音段落。
+              </p>
+              <button class="text-link" type="button" data-page="archive">前往數位典藏查看影音與語音槽位 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-chapter">
+          <div>
+            <span class="eyebrow">NEXT CHAPTER</span>
+            <h3 style="margin-top:6px;">05 · 我們如何將這些資料系統化保存下來？</h3>
+          </div>
+          <button class="btn btn--primary" type="button" data-page="archive">前往數位典藏 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 6: 數位典藏 Archive
+         ==================================================================== -->
+    <section id="archive" class="page-section" aria-labelledby="archive-title">
+      <div class="container">
+        <header class="chapter-header">
+          <div class="chapter-grid">
+            <div>
+              <span class="eyebrow" data-i18n="chapters.archive.eyebrow">05 · DIGITAL ARCHIVE</span>
+              <h2 id="archive-title" class="chapter-title" data-i18n="chapters.archive.title">數位典藏</h2>
+              <div class="chapter-en" data-i18n="chapters.archive.en">Searchable Cultural Repository</div>
+            </div>
+            <p class="chapter-lead">
+              整合實習照片、人物訪談影片、錄音與語音資料、客家詞彙紀錄與文字報導。支援依關鍵字、媒體類型、地點與主題即時交叉檢索。
+            </p>
+          </div>
+        </header>
+
+        <!-- Multi-dimensional Filter & Search Bar -->
+        <div class="archive-toolbar" role="search" aria-label="數位典藏多維度篩選">
+          <input id="archiveSearch" class="input-control archive-search-input" type="search" placeholder="搜尋典藏標題、人物、地點或編號（例如：李榮德、NUS、客韻團）">
+          <select id="archiveTypeFilter" class="input-control" aria-label="依媒體類型篩選">
+            <option value="all">全部類型</option>
+            <option value="照片">照片</option>
+            <option value="影片">影片</option>
+            <option value="語音">語音</option>
+            <option value="詞彙紀錄">詞彙紀錄</option>
+            <option value="文字報導">文字報導</option>
+          </select>
+          <select id="archiveLocationFilter" class="input-control" aria-label="依地點篩選">
+            <option value="all">全部地點</option>
+            <option value="新加坡國立大學">新加坡國立大學</option>
+            <option value="駐新加坡台北代表處">駐新加坡台北代表處</option>
+            <option value="南洋客屬總會">南洋客屬總會</option>
+            <option value="應和會館">應和會館</option>
+            <option value="茶陽（大埔）會館">茶陽（大埔）會館</option>
+            <option value="新加坡客韻團">新加坡客韻團</option>
+            <option value="其他參訪場域">其他參訪場域（文物館／華樂團／圖書館）</option>
+          </select>
+          <select id="archiveThemeFilter" class="input-control" aria-label="依主題篩選">
+            <option value="all">全部主題</option>
+            <option value="田野踏查">田野踏查</option>
+            <option value="人物訪談">人物訪談</option>
+            <option value="校園街訪">校園街訪</option>
+            <option value="語言詞彙">語言詞彙</option>
+            <option value="客家音樂">客家音樂</option>
+            <option value="文化認同">文化認同</option>
+          </select>
+          <button id="archiveResetBtn" class="btn btn--outline btn--sm" type="button">重設篩選</button>
+        </div>
+
+        <div class="archive-summary-bar">
+          <span id="archiveCountLabel">顯示全部典藏項目</span>
+          <span>點選任一項目可開啟詳細詮釋資料、大圖預覽或影音播放框</span>
+        </div>
+
+        <div id="archiveGrid" class="archive-grid"></div>
+
+        <div class="editorial-note" style="margin-top:32px;">
+          <strong>持續擴充說明：</strong>本典藏庫採資料驅動架構。未來只需將新照片放入 <code>assets/images/</code>、音檔放入 <code>assets/audio/</code>，或於 <code>data/site-data.js</code> 的 <code>archiveItems</code> 陣列新增一筆紀錄並填入 YouTube 影片連結，即可自動納入分類與搜尋索引。
+        </div>
+
+        <div class="next-chapter">
+          <div>
+            <span class="eyebrow">NEXT CHAPTER</span>
+            <h3 style="margin-top:6px;">06 · 未來如何結合 AI 與科技延續客家文化？</h3>
+          </div>
+          <button class="btn btn--primary" type="button" data-page="technology">前往科技與未來 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 7: 科技與未來 Technology
+         ==================================================================== -->
+    <section id="technology" class="page-section" aria-labelledby="tech-title">
+      <div class="container">
+        <header class="chapter-header">
+          <div class="chapter-grid">
+            <div>
+              <span class="eyebrow" data-i18n="chapters.technology.eyebrow">06 · TECHNOLOGY &amp; FUTURE</span>
+              <h2 id="tech-title" class="chapter-title" data-i18n="chapters.technology.title">科技與未來</h2>
+              <div class="chapter-en" data-i18n="chapters.technology.en">Digital Architecture &amp; AI Roadmap</div>
+            </div>
+            <p class="chapter-lead">
+              透明呈現本平台「已完成之網站與數位典藏架構」與「尚未開發、列為未來研究規劃的 AI 客語應用方向」，不誇大進度，務實規劃長期演進路徑。
+            </p>
+          </div>
+        </header>
+
+        <!-- Completed vs Planned Two-column Comparison -->
+        <div class="roadmap-columns">
+          <div class="roadmap-panel roadmap-panel--done">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <span class="eyebrow">PHASE 1 · IMPLEMENTED</span>
+                <h2 style="font-size:1.45rem;margin-top:6px;">已完成之網站技術與典藏架構</h2>
+              </div>
+              <span class="badge badge--done">已完成上線</span>
+            </div>
+            <ul id="techCompletedList" class="roadmap-list"></ul>
+          </div>
+
+          <div class="roadmap-panel roadmap-panel--planned">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div>
+                <span class="eyebrow">PHASE 2–3 · ROADMAP</span>
+                <h2 style="font-size:1.45rem;margin-top:6px;">AI 客語研究與未來發展方向</h2>
+              </div>
+              <span class="badge badge--planned">未來規劃・尚未開發</span>
+            </div>
+            <p class="muted" style="font-size:var(--text-sm);margin-top:12px;">
+              以下六項 AI 與互動學習功能均為本計畫基於田野需求提出的中長期技術藍圖，須待語音語料授權完整採集與模型研發後方能逐步實作，目前尚未接入外部大型語言模型或語音模型。
+            </p>
+            <div style="margin-top:16px;">
+              <a class="text-link" href="#aiRoadmapGrid">檢視六大未來應用模組 ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Future AI Modules -->
+        <div id="aiRoadmapGrid" class="editorial-block editorial-block--bordered" style="margin-top:44px;">
+          <div class="section-heading-row">
+            <div>
+              <span class="eyebrow">FUTURE AI RESEARCH DIRECTIONS</span>
+              <h2 class="section-title">六大 AI 與客語科技發展方向（規劃階段）</h2>
+            </div>
+            <span class="badge badge--planned">皆屬未來規劃，尚未部署 AI 模型</span>
+          </div>
+          <div id="techPlannedGrid" class="ai-grid"></div>
+        </div>
+
+        <!-- Grounded RAG Teaching Assistant (Corpus + Archive) -->
+        <div class="editorial-block editorial-block--bordered">
+          <div class="rag-console">
+            <div class="section-heading-row" style="margin-bottom:10px;">
+              <div>
+                <span class="eyebrow">GROUNDED RAG TUTOR · 嚴格語料驅動教學展示</span>
+                <h2 class="section-title">台新客語差異與田野典藏 RAG 教學助教</h2>
+              </div>
+              <span class="badge badge--done">已串接 13 筆《客家話基礎會話課程》實地語料</span>
+            </div>
+            <p class="muted" style="font-size:var(--text-sm);">
+              本助教採用嚴格檢索式 RAG（Retrieval-Augmented Generation）設計原則：針對你輸入的華語詞彙、會話情境或新加坡田野關鍵字，僅依據《客家話基礎會話課程》13 筆實地語料與本站典藏資料庫回覆「臺灣四縣腔 vs. 新加坡大埔腔」差異解析與出處編號；若語料未收錄則明確告知，絕不憑空捏造客語發音。
+            </p>
+
+            <form id="ragForm" class="rag-form">
+              <label for="ragInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">輸入想查詢的客語教學問題或典藏關鍵字</label>
+              <input id="ragInput" class="input-control" type="text" placeholder="試著提問（例如：阿公阿婆新加坡怎麼說、外婆叫什麼、回家怎麼講、有空再來、哭與笑）">
+              <button class="btn btn--sage" type="submit">查詢核實語料與差異解析</button>
+            </form>
+
+            <div class="rag-suggestions" aria-label="建議教學提問">
+              <button class="filter-chip" type="button" data-rag-query="阿公阿婆新加坡怎麼說">問：阿公阿婆怎麼說</button>
+              <button class="filter-chip" type="button" data-rag-query="外婆怎麼叫">問：外婆怎麼叫</button>
+              <button class="filter-chip" type="button" data-rag-query="回家怎麼講">問：回家怎麼講</button>
+              <button class="filter-chip" type="button" data-rag-query="有空再來">問：有空再來差在哪</button>
+              <button class="filter-chip" type="button" data-rag-query="今年怎麼說">問：今年怎麼說</button>
+              <button class="filter-chip" type="button" data-rag-query="哭跟笑">問：哭跟笑的差異</button>
+              <button class="filter-chip" type="button" data-rag-query="黃賢強">查田野：黃賢強教授</button>
+            </div>
+
+            <div id="ragOutput" class="rag-output" aria-live="polite">
+              請輸入華語詞彙、會話情境或點選上方範例問題，系統將即時對照《客家話基礎會話課程》13 筆語料與本站典藏，回覆臺灣四縣腔與新加坡大埔腔差異教學解析。
+            </div>
+          </div>
+        </div>
+
+        <div class="next-chapter">
+          <div>
+            <span class="eyebrow">BACK TO OVERVIEW</span>
+            <h3 style="margin-top:6px;">回到首頁，或持續探索數位典藏</h3>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn--outline" type="button" data-page="archive">瀏覽數位典藏</button>
+            <button class="btn btn--primary" type="button" data-page="home">返回首頁 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Editorial Site Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">客在心底的名字</div>
+          <div class="footer-sub">The Hakka Names We Carry</div>
+          <p class="footer-desc">
+            2026 年客家委員會「後生行世界客家實習計畫」正式成果平台：新加坡客語料庫建置與客家文化教育設計推廣計畫（2026/08/11 – 2026/08/21）。致力於建構可持續更新的海外客家文化數位記憶庫與互動學習平台。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>網站章節</h4>
+          <ul class="footer-nav">
+            <li><button type="button" data-page="home">首頁 Home</button></li>
+            <li><button type="button" data-page="about">關於計畫 About</button></li>
+            <li><button type="button" data-page="fieldwork">田野紀錄 Fieldwork</button></li>
+            <li><button type="button" data-page="stories">人物故事 Stories</button></li>
+            <li><button type="button" data-page="culture">文化與語言 Culture</button></li>
+            <li><button type="button" data-page="archive">數位典藏 Archive</button></li>
+            <li><button type="button" data-page="technology">科技與未來 Technology</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>官方社群與行動掃碼</h4>
+          <a class="footer-ig-pill" href="https://www.instagram.com/hakka_in_my_heart/" target="_blank" rel="noopener noreferrer" aria-label="前往客在心底的名字官方 Instagram 帳號 @hakka_in_my_heart">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+              <circle cx="12" cy="12" r="4.5"></circle>
+              <circle cx="17.5" cy="6.5" r="1"></circle>
+            </svg>
+            <span>Instagram · @hakka_in_my_heart ↗</span>
+          </a>
+          <div style="display:flex;gap:14px;margin-top:14px;flex-wrap:wrap;">
+            <a href="https://www.instagram.com/hakka_in_my_heart/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#e4cfa9;font-size:12px;">
+              <img src="assets/images/qr-instagram.png" alt="官方 Instagram @hakka_in_my_heart QR Code" style="width:86px;height:86px;border-radius:6px;background:#fff;padding:4px;display:block;">
+              <span>官方 IG</span>
+            </a>
+            <a href="https://youtu.be/wRY3OhJgvZ8" target="_blank" rel="noopener noreferrer" style="display:inline-flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#e4cfa9;font-size:12px;">
+              <img src="assets/images/qr-youtube.png" alt="YouTube 成果影片 QR Code" style="width:86px;height:86px;border-radius:6px;background:#fff;padding:4px;display:block;">
+              <span>成果影片</span>
+            </a>
+            <a href="https://hakkanews.tw/2026/11/30/315207/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#e4cfa9;font-size:12px;">
+              <img src="assets/images/qr-hakkanews.png" alt="客新聞李榮德專題報導 QR Code" style="width:86px;height:86px;border-radius:6px;background:#fff;padding:4px;display:block;">
+              <span>客新聞報導</span>
+            </a>
+          </div>
+          <p style="font-size:var(--text-xs);color:var(--ink-inverse-muted);line-height:1.8;margin-top:12px;">
+            本站引用並串聯計畫官方社群 <a style="color:#e4cfa9;" href="https://www.instagram.com/hakka_in_my_heart/" target="_blank" rel="noopener noreferrer">@hakka_in_my_heart</a> 之實習圖文紀錄。所有實地影像、訪談影音及逐字稿均須經核實與受訪者授權後公開；專案支援 GitHub Pages 靜態託管。
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 《客在心底的名字》新加坡海外實習成果平台 · Official IG: <a style="color:#e4cfa9;" href="https://www.instagram.com/hakka_in_my_heart/" target="_blank" rel="noopener noreferrer">@hakka_in_my_heart</a></span>
+        <span>Static Archive Architecture · GitHub Pages Ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button (Position Fixed UX) -->
+  <button id="backToTopBtn" class="back-to-top" type="button" aria-label="回到頁面頂部" title="回到頂部">
+    ↑ 頂部
+  </button>
+
+  <!-- ======================================================================
+       Modal / Lightbox Viewer
+       ====================================================================== -->
+  <div id="mediaModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span id="modalEyebrow" class="eyebrow">ARCHIVE RECORD</span>
+          <h2 id="modalTitle" style="font-size:1.5rem;margin-top:6px;">標題</h2>
+        </div>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="關閉視窗">×</button>
+      </div>
+      <div id="modalMediaSlot"></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Structured Data & Application Controller -->
+  <script src="data/i18n.js"></script>
+  <script src="data/site-data.js"></script>
+  <script src="data/hakka-corpus.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>

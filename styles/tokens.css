@@ -1,0 +1,78 @@
+/* ==========================================================================
+   《客在心底的名字》Design Tokens
+   Editorial Documentary & Cultural Archive System
+   ========================================================================== */
+
+:root {
+  /* Palette: Archival Paper, Warm Ochre, Earth Brown, Muted Tropical Sage */
+  --bg-paper: #f6f1e7;
+  --bg-linen: #fcf9f2;
+  --bg-sand: #ece3d3;
+  --bg-sand-deep: #e2d6c1;
+  --bg-dark: #251e19;
+  --bg-dark-elevated: #322922;
+
+  /* Ink & Typography Colors (WCAG AA Verified on #F6F1E7 / #FCF9F2) */
+  --ink-primary: #2a221c;
+  --ink-secondary: #584c41;
+  --ink-muted: #716457;
+  --ink-inverse: #f7f2e8;
+  --ink-inverse-muted: #cfc3b2;
+
+  /* Brand & Cultural Accents */
+  --accent-brown: #6f452c;
+  --accent-brown-hover: #583520;
+  --accent-ochre: #b28141;
+  --accent-ochre-soft: #f2e4cc;
+  --accent-sage: #4a5f4e;
+  --accent-sage-soft: #e3eae2;
+
+  /* Editorial Hairlines & Borders */
+  --line-subtle: #ded3c1;
+  --line-strong: #c4b59e;
+  --line-dark: rgba(247, 242, 232, 0.18);
+
+  /* Typography */
+  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-display-en: "Cormorant Garamond", Georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-md: 1.125rem;     /* 18px */
+  --text-lg: 1.375rem;     /* 22px */
+  --text-xl: 1.75rem;      /* 28px */
+  --text-2xl: 2.35rem;     /* 37.6px */
+  --text-hero: clamp(2.4rem, 5.6vw, 4.4rem);
+
+  /* Layout & Spacing */
+  --container-max: 1180px;
+  --container-narrow: 840px;
+  --gutter: clamp(18px, 3vw, 36px);
+  --section-gap: clamp(56px, 7vw, 96px);
+  --header-height: 76px;
+
+  /* Radii (Editorial restraint: subtle corners, not bubbly) */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-subtle: 0 8px 28px rgba(42, 34, 28, 0.06);
+  --shadow-modal: 0 24px 64px rgba(24, 18, 14, 0.34);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 520ms;
+
+  /* Z-index layers */
+  --z-header: 40;
+  --z-drawer: 60;
+  --z-modal: 90;
+}
