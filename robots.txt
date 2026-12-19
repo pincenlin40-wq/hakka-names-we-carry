@@ -1,6 +1,4 @@
-# robots.txt for 《客在心底的名字》
-# 上線至 GitHub Pages 後，請將下方 Sitemap 網址替換為你的正式公開網址
 User-agent: *
 Allow: /
 
-# Sitemap: https://<你的GitHub帳號>.github.io/<儲存庫名稱>/sitemap.xml
+Sitemap: https://pincenlin40-wq.github.io/hakka-names-we-carry/sitemap.xml
