@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
+  <!-- Google tag (GTM-KCPRJW4Q -> GA4 G-B3C6HEWLPM) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCPRJW4Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B3C6HEWLPM');
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>客在心底的名字｜新加坡客家文化與語言保存之數位典藏研究</title>
@@ -47,7 +55,7 @@
     }
   </script>
 
-  <!-- Google Analytics 4 (GA4) & Optional Clarity Loader -->
+  <!-- Analytics Config & Custom Event Helper -->
   <script src="data/analytics-config.js"></script>
   <script>
     (function () {
@@ -55,27 +63,10 @@
       var gaId = typeof cfg.gaMeasurementId === "string" ? cfg.gaMeasurementId.trim() : "";
       var isValidGa = /^G-[A-Z0-9]+$/i.test(gaId) && gaId !== "G-XXXXXXXXXX";
 
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () {
-        window.dataLayer.push(arguments);
-      };
-
-      if (isValidGa) {
-        var gaScript = document.createElement("script");
-        gaScript.async = true;
-        gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(gaId);
-        document.head.appendChild(gaScript);
-
-        window.gtag("js", new Date());
-        window.gtag("config", gaId, {
-          send_page_view: true,
-          debug_mode: Boolean(cfg.debugMode)
-        });
-      }
-
       window.SiteAnalytics = {
         enabled: isValidGa,
         measurementId: isValidGa ? gaId : "",
+        googleTagId: cfg.googleTagId || "",
         track: function (eventName, params) {
           var payload = Object.assign({ transport_type: "beacon" }, params || {});
           if (isValidGa && typeof window.gtag === "function") {

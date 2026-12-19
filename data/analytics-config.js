@@ -7,12 +7,15 @@
    ========================================================================== */
 
 window.SITE_ANALYTICS_CONFIG = {
-  // 請將下方的 "G-XXXXXXXXXX" 替換為你在 Google Analytics 4 建立的量測 ID
-  gaMeasurementId: "G-XXXXXXXXXX",
+  // Google Tag 容器 ID（對應 GA4 設定畫面）
+  googleTagId: "GTM-KCPRJW4Q",
 
-  // 選填：若要同時啟用 Microsoft Clarity 熱圖分析，請填入專案 ID（例如 "abc123xyz"）
+  // Google Analytics 4 評估 ID（量測 ID）
+  gaMeasurementId: "G-B3C6HEWLPM",
+
+  // 選填：若要同時啟用 Microsoft Clarity 熱圖分析，請填入專案 ID
   clarityProjectId: "",
 
-  // 除錯模式：設為 true 時，所有 GA4 事件也會輸出至瀏覽器 Console 方便上課展示驗收
+  // 除錯模式：設為 true 時，所有 GA4 事件也會輸出至瀏覽器 Console
   debugMode: false
 };
