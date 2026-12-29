@@ -507,8 +507,8 @@ window.SITE_DATA = {
     videoUrl: "https://drive.google.com/file/d/1SXSNYPlQ71b_AAynVzE1L1yqZzME_BPw/preview",
     videoExternalUrl: "https://drive.google.com/file/d/1SXSNYPlQ71b_AAynVzE1L1yqZzME_BPw/view",
     videoLabel: "客韻團團長李榮德老師.MP4（Google Drive 雲端完整原始訪談影片）",
-    audioUrl: "",
-    transcriptStatus: "待匯入經核校與授權之逐字稿",
+    audioUrl: "assets/audio/sample-lee-dialect-values.m4a",
+    transcriptStatus: "已刊登《客新聞》・已匯入原聲採樣 2 段",
     transcriptSlots: [
       { time: "段落 01", topic: "客家家庭背景與成長經歷（待填入核校逐字稿）" },
       { time: "段落 02", topic: "多元方言環境中的語言學習與互動（待填入核校逐字稿）" },
@@ -733,7 +733,7 @@ window.SITE_DATA = {
       tag: "台新對照",
       title: "臺灣四縣腔與新加坡大埔腔雙欄比較",
       description:
-        "以臺灣四縣腔為基準，建立與新加坡大埔腔之並置對照框架，結構化整理 13 筆《客家話基礎會話課程》實地語料，完整呈現兩地詞彙與語音特色。",
+        "以臺灣四縣腔為基準，建立與新加坡大埔腔之並置對照框架，結構化整理 29 筆實地會話與客語班實錄語料（含 26 組真人雙腔調發音），完整呈現兩地詞彙與語音特色。",
       points: [
         "詞彙與稱謂差異：如「阿公／阿嗒」、「阿婆／阿妮」、「外婆／阿姐」、「哭：嗷／喔」",
         "聲韻與聲調對應：如「回家：轉屋下 haˊ／轉屋卡 kaˊ」、「今年：gimˊ／gin」",
@@ -1075,16 +1075,95 @@ window.SITE_DATA = {
       status: "已串接雲端原檔・精華剪輯規劃中"
     },
     {
-      id: "ARC-LX-001",
-      type: "詞彙紀錄",
-      title: "《客家話基礎會話課程》臺灣四縣腔 vs. 新加坡大埔腔差異對照語料庫（13 筆）",
-      person: "實習研究團隊、當地客語教師",
+      id: "ARC-VD-004",
+      type: "影片",
+      title: "新加坡街頭客語交流與世代訪談精華影片",
+      person: "實習團隊、新加坡梅州／客家年輕世代受訪者",
+      location: "新加坡國立大學",
+      theme: "校園街訪",
+      date: "2026/08/18",
+      videoUrl: "https://drive.google.com/file/d/1xRoZA6P-rMISnkXo9OnA-ymRPp4Q9V5e/preview",
+      videoExternalUrl: "https://drive.google.com/file/d/1xRoZA6P-rMISnkXo9OnA-ymRPp4Q9V5e/view",
+      summary: "收錄《客在新底的名字_街訪影片.mp4》，實地記錄臺灣實習團隊與新加坡在地年輕客家人針對「當慶／十分讚」詞彙差異與新加坡方言生態的真實對話。",
+      rights: "實習團隊製作並存檔於雲端",
+      status: "已串接雲端影片・已節錄原聲採樣"
+    },
+    {
+      id: "ARC-AU-001",
+      type: "語音",
+      title: "08/19 茶陽（大埔）會館客語班實錄雙腔調原音庫（26 組詞彙・50 段實錄發音）",
+      person: "黃進輝、黃麗芬、實習團隊",
       location: "茶陽（大埔）會館",
       theme: "語言詞彙",
       date: "2026/08/19",
-      summary: "已整合 13 筆實地蒐集之基礎會話與親屬稱謂對照語料（涵蓋人稱時間、親屬稱謂、生活問候、情緒動作），並於「文化與語言」頁提供互動差異卡、自動出題測驗與本地 RAG 教學助教檢索。",
-      rights: "研究團隊實地整理",
-      status: "已匯入 13 筆實地語料"
+      audioUrl: "assets/audio/sg-hk-11.m4a",
+      summary: "直接自 08/19 茶陽（大埔）會館客語班實錄影片（C4467.MP4、C4468.MP4）依時間碼節錄之 26 組「臺灣四縣腔 vs. 新加坡大埔腔」真人發音原音（本處預覽為「得閒來寮」新加坡大埔腔實錄，完整 26 組雙音軌請至「文化與語言」互動實驗室逐詞聆聽）。",
+      rights: "實習團隊實地採集，公開展示請留意教師聲音授權範圍",
+      status: "已裁切上架 26 組雙腔調原音"
+    },
+    {
+      id: "ARC-AU-002",
+      type: "語音",
+      title: "李榮德團長原聲採樣：方言承載傳統價值觀，學方言不會影響華語",
+      person: "李榮德",
+      location: "新加坡客韻團",
+      theme: "人物訪談",
+      date: "2026/08/19",
+      audioUrl: "assets/audio/sample-lee-dialect-values.m4a",
+      summary: "節錄自官方成果紀錄片（03:18–03:39），由茶陽（大埔）會館客韻團團長李榮德親口分享方言對華人傳統價值觀傳承的深層意義，並以自身經驗破除「學方言會影響華語」的迷思。",
+      rights: "節錄自公開成果影片《客在心底的名字》",
+      status: "已節錄上架 .m4a 原音"
+    },
+    {
+      id: "ARC-AU-003",
+      type: "語音",
+      title: "李榮德團長與客韻團原聲採樣：透過音符讓客家話綻放光芒",
+      person: "李榮德、新加坡客韻團",
+      location: "新加坡客韻團",
+      theme: "客家音樂",
+      date: "2026/08/19",
+      audioUrl: "assets/audio/sample-lee-keyuntuan-mission.m4a",
+      summary: "節錄自官方成果紀錄片（04:09–04:26），記錄李榮德創辦客韻團以歌聲推廣客語的初衷，以及在地客家前輩「自己的文化我們不學、誰發揚」的動人結語。",
+      rights: "節錄自公開成果影片《客在心底的名字》",
+      status: "已節錄上架 .m4a 原音"
+    },
+    {
+      id: "ARC-AU-004",
+      type: "語音",
+      title: "新加坡年輕世代街訪原聲採樣：閩南話主導下的客語稀少現況",
+      person: "新加坡梅州／客家年輕世代受訪者",
+      location: "新加坡國立大學",
+      theme: "校園街訪",
+      date: "2026/08/18",
+      audioUrl: "assets/audio/sample-street-hakka-rarity.m4a",
+      summary: "節錄自《客在新底的名字_街訪影片.mp4》（00:40–01:03），受訪者以流利客語親述新加坡福建話主導環境下，「一生中沒見過超過五個新加坡客家人」的切身觀察。",
+      rights: "節錄自實習團隊街訪影片",
+      status: "已節錄上架 .m4a 原音"
+    },
+    {
+      id: "ARC-AU-005",
+      type: "語音",
+      title: "新加坡客家合唱歌聲實錄原音採樣",
+      person: "新加坡客家合唱社團",
+      location: "茶陽（大埔）會館",
+      theme: "客家音樂",
+      date: "2026/08/19",
+      audioUrl: "assets/audio/sample-hakka-choir-song.m4a",
+      summary: "節錄自官方成果紀錄片（03:00–03:18），完整保留鋼琴伴奏與多聲部客家歌謠合唱實況，呈現歌聲作為海外客語情感容器的現場張力。",
+      rights: "節錄自公開成果影片《客在心底的名字》",
+      status: "已節錄上架 .m4a 原音"
+    },
+    {
+      id: "ARC-LX-001",
+      type: "詞彙紀錄",
+      title: "《客家話基礎會話課程》＋ 08/19 客語班實錄台新差異語料庫（29 筆・26 組原音）",
+      person: "實習研究團隊、黃進輝、黃麗芬",
+      location: "茶陽（大埔）會館",
+      theme: "語言詞彙",
+      date: "2026/08/19",
+      summary: "整合 13 筆《客家話基礎會話課程》對照表與 16 筆 08/19 客語班實錄詞彙對比（共 29 筆，含雞卵 vs. 雞春、林檎 vs. 蘋果、阿公 vs. 阿嗒、目鏡 vs. 眼鏡、有閒來寮 vs. 得閒來寮等 26 組真人雙腔調發音），支援互動差異卡、自動出題測驗與本地 RAG 助教檢索。",
+      rights: "研究團隊實地整理，口語實錄拼音待與客語教師覆核標準轉寫",
+      status: "已匯入 29 筆實地語料・26 組真人原音"
     },
     {
       id: "ARC-TX-001",
@@ -1133,8 +1212,8 @@ window.SITE_DATA = {
         detail: "支援依關鍵字、媒體類型（照片／影片／語音／詞彙／文字）、地點與主題交叉篩選，並具備圖片燈箱與影音播放檢視器。"
       },
       {
-        title: "臺新客語差異互動教學實驗室與本地 RAG 助教（13 筆實地語料）",
-        detail: "將《客家話基礎會話課程》13 筆臺灣四縣腔與新加坡大埔腔對照資料結構化為 data/hakka-corpus.js，提供互動差異對照卡、遮字自測、三模式隨機測驗與嚴格依據語料回覆之本地檢索助教。"
+        title: "臺新客語差異互動教學實驗室與真人原聲採樣庫（29 筆語料・58 段原音）",
+        detail: "結合《客家話基礎會話課程》、08/19 客語班實錄（C4467／C4468）、成果紀錄片與街訪影片，完成 29 筆臺灣四縣腔與新加坡大埔腔差異資料、50 段雙腔調發音與 8 段實錄金句採樣（.m4a）上架，並支援遮字自測、四模式隨機測驗、田野互動地圖、探索者測驗與零幻覺本地 RAG 教學檢索。"
       },
       {
         title: "三語介面擴充框架",
@@ -1173,5 +1252,346 @@ window.SITE_DATA = {
         detail: "以檢索增強生成（RAG）串接核校後之田野逐字稿、會館史料與詞彙庫，並長期拓展至新加坡以外之其他海外客家社群。"
       }
     ]
+  },
+
+  /* ------------------------------------------------------------------------
+     Scheme D-2: 實錄影片原聲金句採樣牆（8 段輕量 .m4a 實錄節錄）
+     ------------------------------------------------------------------------ */
+  audioHighlights: [
+    {
+      id: "ah-lee-values",
+      tag: "人物專訪原聲",
+      speaker: "李榮德 團長（茶陽大埔會館客韻團）",
+      title: "方言承載傳統價值觀，學方言不會影響華語",
+      quote: "「這些方言對我來說就是有特別的感情，很多華人優良的傳統價值觀，都從小透過這個方言傳給我們。如果有人認為學方言會影響華語的學習，以我的例子是絕對不成立的。」",
+      audioUrl: "assets/audio/sample-lee-dialect-values.m4a",
+      duration: "00:21",
+      source: "成果紀錄片 03:18–03:39"
+    },
+    {
+      id: "ah-lee-mission",
+      tag: "客韻團使命",
+      speaker: "李榮德 團長與客家前輩結語",
+      title: "透過音符讓快消失的方言綻放光芒",
+      quote: "「我的宗旨是希望帶著客韻團，讓這個快消失的方言透過音符綻放光芒，讓大家知道原來客家話也可以唱這麼好聽的歌曲……我們自己的文化，我們不學誰發揚？」",
+      audioUrl: "assets/audio/sample-lee-keyuntuan-mission.m4a",
+      duration: "00:17",
+      source: "成果紀錄片 04:09–04:26"
+    },
+    {
+      id: "ah-identity",
+      tag: "文化認同金句",
+      speaker: "新加坡客家前輩受訪原聲",
+      title: "文化與語言不能丟掉，一開口就知道是不是自己人",
+      quote: "「所有東西都可以丟掉，但是祖先不能丟掉、牌位不能丟掉、最重要的是文化、語言不能丟掉。只要一開口就知道，你是不是我們自己人。」",
+      audioUrl: "assets/audio/sample-identity-language.m4a",
+      duration: "00:26",
+      source: "成果紀錄片 00:30–00:56"
+    },
+    {
+      id: "ah-lang-shift",
+      tag: "學界觀察原聲",
+      speaker: "黃賢強 教授（NUS 中文系）與前輩對談",
+      title: "語言消失危機與會館從客語、華語走向英語的轉變",
+      quote: "「一個語言的消失就代表某種文化的消失……現在大部分會館開會已經用華語了，再過十年、二十年，新一代出來可能就用英語來開會了。」",
+      audioUrl: "assets/audio/sample-language-shift.m4a",
+      duration: "00:22",
+      source: "成果紀錄片 02:32–02:54"
+    },
+    {
+      id: "ah-choir",
+      tag: "客家歌聲現場",
+      speaker: "新加坡客家合唱社團現場演繹",
+      title: "鋼琴伴奏與多聲部客家歌謠實錄片段",
+      quote: "現場收錄多聲部合唱與鋼琴伴奏，呈現新加坡客家社團如何透過週期性排練與舞台演出，讓母語聲調在社區歌聲中延續。",
+      audioUrl: "assets/audio/sample-hakka-choir-song.m4a",
+      duration: "00:18",
+      source: "成果紀錄片 03:00–03:18"
+    },
+    {
+      id: "ah-ajia",
+      tag: "臺新詞彙現場",
+      speaker: "茶陽（大埔）會館客語交流現場",
+      title: "「阿姐」究竟是外婆還是姊姊？臺新稱謂即時碰撞",
+      quote: "「我們這邊的阿姐喔，是姐姐！」現場捕捉臺灣與新加坡學習者發現「阿姐」在兩地分別指稱「外婆」與「姊姊」時的驚喜互動。",
+      audioUrl: "assets/audio/sample-dialect-ajia.m4a",
+      duration: "00:15",
+      source: "成果紀錄片 00:58–01:13"
+    },
+    {
+      id: "ah-street-rarity",
+      tag: "街訪年輕世代",
+      speaker: "新加坡年輕客語受訪者（梅州背景）",
+      title: "新加坡福建話環境下，一生沒見過超過五個客家人",
+      quote: "「新加坡主要方言是閩南（福建話），客家話十分少、幾乎沒人講，我一生中從來沒見過超過五個新加坡的客家人。」",
+      audioUrl: "assets/audio/sample-street-hakka-rarity.m4a",
+      duration: "00:23",
+      source: "街訪實錄影片 00:40–01:03"
+    },
+    {
+      id: "ah-street-dongkiang",
+      tag: "街頭客語切磋",
+      speaker: "臺灣實習生 × 新加坡客語青年",
+      title: "臺灣「當慶」對上梅州／新加坡「十分讚、恁好」",
+      quote: "現場切磋「非常厲害」怎麼用客語說：臺灣四縣腔說「當慶（dong kiang）」，受訪者以梅州客語對照分享「十分讚、十分好、恁讚」。",
+      audioUrl: "assets/audio/sample-street-dong-kiang.m4a",
+      duration: "00:23",
+      source: "街訪實錄影片 00:02–00:25"
+    }
+  ],
+
+  /* ------------------------------------------------------------------------
+     Scheme D-1: 新加坡 11 天田野互動足跡地圖（10 大核心實地座標）
+     ------------------------------------------------------------------------ */
+  mapLandmarks: [
+    {
+      id: "pin-boonlay",
+      num: "01",
+      name: "文禮民眾俱樂部・華星合唱團",
+      area: "西部・文禮（Boon Lay）",
+      date: "08/16",
+      category: "社團與客語教學",
+      x: 22,
+      y: 52,
+      image: "assets/images/sg-keyuntuan-group.jpg",
+      people: "華星合唱團團員與指導前輩",
+      summary: "走訪民間自發成立之「華星合唱團」客家歌專場，聽見傳統山歌、現代創作與多語言編排在社區日常裡活態延續。",
+      institutionId: "inst-huaxing"
+    },
+    {
+      id: "pin-nus",
+      num: "02",
+      name: "新加坡國立大學（NUS）",
+      area: "西南・肯特崗（Kent Ridge）",
+      date: "08/11、08/18",
+      category: "學術與街訪",
+      x: 34,
+      y: 66,
+      image: "assets/images/sg-nus-huang.jpg",
+      people: "黃賢強教授、康豹講座、NUS 學生",
+      summary: "參與康豹「客家進香信仰」講座、以海陸腔與碩士生交流；08/18 專訪黃賢強教授對比民間自發與臺灣官方政策，並執行鳳梨酥文化街訪。",
+      institutionId: "inst-nus"
+    },
+    {
+      id: "pin-tro",
+      num: "03",
+      name: "駐新加坡臺北代表處",
+      area: "中區・港灣／拉柏多一帶",
+      date: "08/12",
+      category: "官方拜會",
+      x: 44,
+      y: 74,
+      image: "assets/images/sg-tro-wu.jpg",
+      people: "吳文齡副代表",
+      summary: "正式拜會吳文齡副代表，記錄「只要會說客家語，就會被當自己人」之海外僑社深度觀察，建立計畫跨國支持脈絡。",
+      institutionId: "inst-tro"
+    },
+    {
+      id: "pin-sentosa",
+      num: "04",
+      name: "聖淘沙（Sentosa）",
+      area: "南部離島・聖淘沙",
+      date: "08/14",
+      category: "文化與地景踏查",
+      x: 47,
+      y: 86,
+      image: "assets/images/sg-nus-campus.jpg",
+      people: "實習團隊全體成員",
+      summary: "結合都市觀光空間踏查與跨文化語言紀錄，拍攝並策劃客語、臺語與越南語三語介紹影片，實驗新世代多語傳播模式。",
+      institutionId: "inst-sccc-peranakan"
+    },
+    {
+      id: "pin-peranakan",
+      num: "05",
+      name: "土生華人博物館",
+      area: "市中心・亞美尼亞街",
+      date: "08/13",
+      category: "文化與地景踏查",
+      x: 52,
+      y: 65,
+      image: "assets/images/sg-peranakan-museum.jpg",
+      people: "館方導覽與研究團隊",
+      summary: "考察吉隆坡客家先賢葉亞來家族訂製 16 件套長桌宴（Tok Panjang）瓷器與娘惹服飾工藝，建立跨族群混融視角。",
+      institutionId: "inst-sccc-peranakan"
+    },
+    {
+      id: "pin-nanyang",
+      num: "06",
+      name: "南洋客屬總會",
+      area: "市中心・柏林街（Peck Seah St）",
+      date: "08/15",
+      category: "會館交流",
+      x: 50,
+      y: 73,
+      image: "assets/images/sg-nanyang-nycu.jpg",
+      people: "李宏斌、黃淼權、連榮史",
+      summary: "拜訪百年宗鄉總會，梳理李光耀曾任法律顧問歷史、中華醫院慈善與華樂團史，並交流「客語卡拉 OK 比賽」世代推廣構想。",
+      institutionId: "inst-nanyang"
+    },
+    {
+      id: "pin-sccc",
+      num: "07",
+      name: "新加坡華族文化中心（SCCC）",
+      area: "市中心・珊頓道",
+      date: "08/16",
+      category: "文化與地景踏查",
+      x: 56,
+      y: 74,
+      image: "assets/images/sg-sccc-post.jpg",
+      people: "館方導覽員",
+      summary: "參與 90 分鐘常設展導覽，聚焦「早期的華南移民／客家人」展區，對照新加坡多元族群與華語推廣政策下之客家定位。",
+      institutionId: "inst-sccc-peranakan"
+    },
+    {
+      id: "pin-chayang",
+      num: "08",
+      name: "茶陽（大埔）會館與客韻團",
+      area: "中東區・芽籠（Geylang）",
+      date: "08/17、08/19",
+      category: "會館交流",
+      x: 63,
+      y: 62,
+      image: "assets/images/sg-chayang-exhibition.jpg",
+      people: "黃福生、李榮德、黃麗芬、黃進輝",
+      summary: "踏查 165 周年「客聚獅城」文物館與檔案室；08/19 專訪李榮德團長（已刊登《客新聞》）並錄製 26 組臺新雙腔調真人發音。",
+      institutionId: "inst-chayang"
+    },
+    {
+      id: "pin-sanyi",
+      num: "09",
+      name: "豐永大公會（三邑樓）",
+      area: "中北區・荷蘭路／雙龍山脈絡",
+      date: "08/20",
+      category: "會館交流",
+      x: 42,
+      y: 55,
+      image: "assets/images/sg-sanyi-tulou.jpg",
+      people: "李宏斌會長",
+      summary: "實地踏查融合文獻檔案保存與骨灰龕位機能之圓樓建築「三邑樓」，對比陽明交大圓樓，見證傳統建築的南洋功能轉譯。",
+      institutionId: "inst-fengyongda"
+    },
+    {
+      id: "pin-dabogong",
+      num: "10",
+      name: "望海大伯公與豐順會館",
+      area: "東南部・丹絨巴葛／芽籠",
+      date: "08/20",
+      category: "文化與地景踏查",
+      x: 69,
+      y: 69,
+      image: "assets/images/sg-wanghai-dabogong.jpg",
+      people: "會館接待前輩與在地信眾",
+      summary: "踏查望海大伯公早期歷史石碑、應和葬山與豐順會館，並於 Hakka Yu 品嚐大埔年菜「算盤子」，串起信仰、祭祖與飲食記憶。",
+      institutionId: "inst-fengshun-dabogong"
+    }
+  ],
+
+  /* ------------------------------------------------------------------------
+     Scheme C: 「你是哪一型新加坡客家文化探索者？」互動式田野情境測驗
+     ------------------------------------------------------------------------ */
+  explorerQuiz: {
+    questions: [
+      {
+        id: "eq-1",
+        scenario: "情境 01 · 初抵新加坡田野",
+        question: "剛抵達新加坡展開 11 天文化實習，第一站你最想馬上推開哪一扇門？",
+        options: [
+          { tag: "A", text: "走進 165 周年茶陽會館檔案室與三邑樓圓樓，翻找泛黃族譜與歷史石碑", type: "chronicler" },
+          { tag: "B", text: "坐進客韻團排練廳，聽《魯冰花》郭雲天原聲李榮德團長聊人生與唱山歌", type: "archivist" },
+          { tag: "C", text: "坐進客語班教室，當場比對臺灣四縣腔與新加坡大埔腔的發音差別", type: "linguist" },
+          { tag: "D", text: "背上錄音設備到 NUS 校園街訪，順便思考怎麼用 AI 建立客語語料庫", type: "builder" }
+        ]
+      },
+      {
+        id: "eq-2",
+        scenario: "情境 02 · 語言現場的驚喜",
+        question: "聽到新加坡大埔客語老師把外婆稱作「阿姐」、把雞蛋稱作「雞春」時，你最先想到什麼？",
+        options: [
+          { tag: "A", text: "這背後一定跟廣東大埔原鄉移民南洋的遷徙歷史與會館脈絡有關", type: "chronicler" },
+          { tag: "B", text: "好想聽聽長輩用這個稱呼叫喚家人時的故事與家族回憶", type: "archivist" },
+          { tag: "C", text: "馬上按下播放鍵重複聽兩地聲韻差別，甚至想來一場聽力小測驗", type: "linguist" },
+          { tag: "D", text: "這對一般大模型來說太容易幻覺亂編了，必須做成嚴格核實的 RAG 知識庫", type: "builder" }
+        ]
+      },
+      {
+        id: "eq-3",
+        scenario: "情境 03 · 週日社區現場",
+        question: "在文禮「華星合唱團」與茶陽「客韻團」看見民間自發練唱客家歌，哪一個畫面最打動你？",
+        options: [
+          { tag: "A", text: "牆上百年前先賢留下的慈善紀錄、虎頭與柚子建築符號與社團年表", type: "chronicler" },
+          { tag: "B", text: "前輩說「透過音符讓快消失的方言綻放光芒」那一刻的熱血與歌聲", type: "archivist" },
+          { tag: "C", text: "歌詞裡混融華語、客語與南洋詞彙（如「得閒來寮」）的語言張力", type: "linguist" },
+          { tag: "D", text: "立刻思考怎麼把這些現場音檔數位化、做標籤檢索，讓全世界都聽得到", type: "builder" }
+        ]
+      },
+      {
+        id: "eq-4",
+        scenario: "情境 04 · 街頭鳳梨酥實驗",
+        question: "在新加坡國立大學（NUS）端出臺灣鳳梨酥邀路人試吃並街訪，你最想追問哪個問題？",
+        options: [
+          { tag: "A", text: "你知道新加坡百年客家會館、望海大伯公與葉亞來家族的南洋故事嗎？", type: "chronicler" },
+          { tag: "B", text: "你成長過程中有沒有哪句長輩說過的方言或家鄉菜讓你至今難忘？", type: "archivist" },
+          { tag: "C", text: "你知道臺灣說「當慶」、新加坡／梅州說「十分讚」嗎？一起來唸唸看！", type: "linguist" },
+          { tag: "D", text: "如果有免費互動網站跟 AI 語音助教，你會想點進來學幾句客語嗎？", type: "builder" }
+        ]
+      },
+      {
+        id: "eq-5",
+        scenario: "情境 05 · 十年後的保存計畫",
+        question: "如果要用一種方式把這 11 天的客家聲音留給十年後的年輕世代，你會優先投入哪一項？",
+        options: [
+          { tag: "A", text: "繪製完整的新加坡客家地景與會館田野時間軸地圖", type: "chronicler" },
+          { tag: "B", text: "把受訪前輩的生命專訪剪成原聲金句採樣與深度人物報導", type: "archivist" },
+          { tag: "C", text: "擴充臺新雙腔調有聲詞典與互動測驗，讓大家邊玩邊聽懂兩地客語", type: "linguist" },
+          { tag: "D", text: "建置多維度數位典藏與授權客語語音庫，推進低資源客語 ASR 與 TTS", type: "builder" }
+        ]
+      }
+    ],
+    archetypes: {
+      chronicler: {
+        code: "TYPE 01 · FIELDWORK CHRONICLER",
+        title: "百年會館田野偵探",
+        description:
+          "你對歷史脈絡、建築符號與空間場域有敏銳雷達！從茶陽（大埔）會館 165 周年文物館、豐永大公會圓樓「三邑樓」到望海大伯公石碑，你最擅長從器物與場域拼湊出海外客家人百年落地生根的完整拼圖。",
+        traits: ["空間脈絡控", "文史檔案迷", "11 日田野全紀錄", "建築符號解讀"],
+        primaryPage: "fieldwork",
+        primaryLabel: "前往「田野紀錄」探索互動地圖 →",
+        secondaryPage: "archive",
+        secondaryLabel: "瀏覽「數位典藏」實拍文物庫"
+      },
+      archivist: {
+        code: "TYPE 02 · VOICES & MUSIC ARCHIVIST",
+        title: "跨世代歌聲收藏家",
+        description:
+          "你最在意的是語言背後「人的溫度與生命故事」！無論是曾為《魯冰花》郭雲天配音、返星創辦客韻團的李榮德團長，或是街訪中坦誠分享客語稀少現況的年輕世代，你相信只要歌聲與訪談被留住，母語就不會消失。",
+        traits: ["人物敘事派", "現場原聲控", "客家音樂熱愛者", "跨世代共鳴"],
+        primaryPage: "stories",
+        primaryLabel: "前往「人物故事」聆聽原聲採樣牆 →",
+        secondaryPage: "archive",
+        secondaryLabel: "觀看 YouTube 與訪談實錄影片"
+      },
+      linguist: {
+        code: "TYPE 03 · HAKKA DIALECT EXPLORER",
+        title: "雙腔詞彙聲韻探險家",
+        description:
+          "你對語音細節與跨文化詞彙差異充滿好奇！發現臺灣「阿公／阿婆／雞卵／林檎」到了新加坡變成「阿嗒／阿妮／雞春／蘋果」會讓你眼睛發亮。本站 29 筆語料與 50 段雙腔調真人發音就是為你打造的聲音實驗室。",
+        traits: ["聲韻細節派", "雙腔比較控", "互動測驗挑戰者", "南洋多語觀察家"],
+        primaryPage: "culture",
+        primaryLabel: "前往「文化與語言」挑戰有聲實驗室 →",
+        secondaryPage: "stories",
+        secondaryLabel: "聽「阿姐」與「當慶」街頭實錄"
+      },
+      builder: {
+        code: "TYPE 04 · CULTURAL TECH BUILDER",
+        title: "文化保存科技築夢師",
+        description:
+          "你兼具人文關懷與系統工程思維，深知單靠一次實習不足以扭轉低資源語言的流失。從可交叉篩選的數位典藏庫、零幻覺本地 RAG 客語助教，到未來的客語語音庫（Corpus）、ASR 與 TTS 藍圖，你最關注科技如何務實延續文化。",
+        traits: ["數位典藏架構師", "零幻覺 RAG 派", "語音 AI 關注者", "長期保存思維"],
+        primaryPage: "technology",
+        primaryLabel: "前往「科技與未來」體驗 RAG 助教 →",
+        secondaryPage: "archive",
+        secondaryLabel: "檢視多維度數位典藏檢索系統"
+      }
+    }
   }
 };

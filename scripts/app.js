@@ -478,6 +478,15 @@
     }
 
     if (mediaEl) {
+      const audioSampleHtml = fs.audioUrl
+        ? '<div class="editorial-note" style="margin-top:14px;">' +
+          '<strong>李榮德團長原聲採樣（即點即播）：</strong>' +
+          '<div style="margin-top:8px;"><audio class="audio-highlight-player" controls preload="none" src="' +
+          escapeHtml(fs.audioUrl) +
+          '"></audio></div>' +
+          '</div>'
+        : "";
+
       if (fs.videoUrl) {
         const isLocalVideo = fs.videoUrl.endsWith(".mp4") || fs.videoUrl.endsWith(".webm");
         mediaEl.innerHTML =
@@ -497,17 +506,19 @@
               escapeHtml(fs.videoExternalUrl) +
               '" target="_blank" rel="noopener noreferrer">於 Google Drive 開啟原檔 ↗</a>'
             : "") +
-          "</div>";
+          "</div>" +
+          audioSampleHtml;
       } else {
         mediaEl.innerHTML =
           '<div class="media-slot-box">' +
-          "<h4>李榮德訪談影片與現場照片槽位</h4>" +
-          "<p>目前尚未匯入訪談影片連結。取得授權並完成剪輯後，只要將 YouTube 嵌入連結（例如 <code>https://www.youtube.com/embed/...</code>）或本地 MP4 路徑填入 <code>data/site-data.js</code> 的 <code>featuredStory.videoUrl</code>，此區塊即自動切換為內嵌影片播放器。</p>" +
+          "<h4>李榮德訪談影片與現場照片</h4>" +
+          "<p>可點選下方查看實拍影像與典藏影片紀錄。</p>" +
           '<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">' +
-          '<button class="btn btn--outline btn--sm" type="button" data-open-archive="ARC-PH-003">檢視肖像圖槽位（IMG-03）</button>' +
-          '<button class="btn btn--outline btn--sm" type="button" data-open-archive="ARC-VD-001">查看典藏影片紀錄規格</button>' +
+          '<button class="btn btn--outline btn--sm" type="button" data-open-archive="ARC-PH-003">檢視實拍獨照（IMG-03）</button>' +
+          '<button class="btn btn--outline btn--sm" type="button" data-open-archive="ARC-VD-001">查看典藏影片紀錄</button>' +
           "</div>" +
-          "</div>";
+          "</div>" +
+          audioSampleHtml;
       }
     }
 
@@ -854,12 +865,20 @@
           escapeHtml(row.twWord) +
           '</strong><div class="dialect-pinyin">' +
           escapeHtml(row.twPinyin) +
-          "</div></td>" +
+          "</div>" +
+          (row.twAudio
+            ? '<div style="margin-top:6px;">' + renderDialectAudioButton(row.twAudio, "▶ 聽四縣腔") + "</div>"
+            : "") +
+          "</td>" +
           "<td><strong>" +
           escapeHtml(row.sgWord) +
           '</strong><div class="dialect-pinyin">' +
           escapeHtml(row.sgPinyin) +
-          "</div></td>" +
+          "</div>" +
+          (row.sgAudio
+            ? '<div style="margin-top:6px;">' + renderDialectAudioButton(row.sgAudio, "▶ 聽大埔腔") + "</div>"
+            : "") +
+          "</td>" +
           '<td><span class="badge">' +
           escapeHtml(row.diffType) +
           "</span>" +
@@ -891,17 +910,47 @@
 
   function buildQuizRound() {
     if (CORPUS.length < 4) return;
-    const pool = shuffleArray(CORPUS);
-    const selected = pool.slice(0, Math.min(5, pool.length));
     const mode = state.quiz.mode;
+
+    let eligible = CORPUS;
+    if (mode === "pinyin-match") {
+      eligible = CORPUS.filter(function (c) {
+        return (
+          c.twPinyin &&
+          c.sgPinyin &&
+          !String(c.twPinyin).startsWith("實錄對照") &&
+          !String(c.sgPinyin).startsWith("實錄對照")
+        );
+      });
+    } else if (mode === "audio-sg-meaning") {
+      eligible = CORPUS.filter(function (c) {
+        return Boolean(c.sgAudio);
+      });
+    }
+
+    if (eligible.length < 4) eligible = CORPUS;
+    const pool = shuffleArray(eligible);
+    const selected = pool.slice(0, Math.min(5, pool.length));
 
     state.quiz.questions = selected.map(function (target) {
       const distractors = shuffleArray(
-        CORPUS.filter(function (c) {
+        eligible.filter(function (c) {
           return c.id !== target.id;
         })
       ).slice(0, 3);
       const options = shuffleArray([target].concat(distractors));
+
+      if (mode === "audio-sg-meaning") {
+        return {
+          target: target,
+          audioPrompt: target.sgAudio,
+          label: "真人原音聽力題 · 新加坡大埔腔",
+          prompt: "請點選下方按鈕聆聽新加坡大埔腔老師真人原音，選出對應的華語詞義：",
+          options: options.map(function (o) {
+            return { id: o.id, main: o.mandarin, sub: o.unit };
+          })
+        };
+      }
 
       if (mode === "sg-from-tw") {
         return {
@@ -934,7 +983,7 @@
       return {
         target: target,
         label: "新加坡大埔腔辨識題 · " + target.unit,
-        prompt: "華文「" + target.mandarin + "」在《客家話基礎會話課程》的新加坡大埔腔紀錄為何？",
+        prompt: "華文「" + target.mandarin + "」在實地整理語料中的新加坡大埔腔紀錄為何？",
         options: options.map(function (o) {
           return { id: o.id, main: o.sgWord, sub: o.sgPinyin };
         })
@@ -985,7 +1034,14 @@
                 "）</div>" +
                 '<p class="muted" style="font-size:var(--text-xs);margin-top:6px;">' +
                 escapeHtml(m.analysis) +
-                "</p></div>"
+                "</p>" +
+                (m.twAudio || m.sgAudio
+                  ? '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">' +
+                    renderDialectAudioButton(m.twAudio, "▶ 聽四縣腔") +
+                    renderDialectAudioButton(m.sgAudio, "▶ 聽大埔腔") +
+                    "</div>"
+                  : "") +
+                "</div>"
               );
             })
             .join("") +
@@ -1000,7 +1056,9 @@
         " / " +
         total +
         "</div>" +
-        '<p class="muted" style="font-size:var(--text-sm);margin-top:6px;">測驗題目皆直接由《客家話基礎會話課程》13 筆實地語料動態生成。</p>' +
+        '<p class="muted" style="font-size:var(--text-sm);margin-top:6px;">測驗題目皆直接由 ' +
+        CORPUS.length +
+        " 筆實地核實語料與 08/19 客語班雙腔調原音動態生成。</p>" +
         "</div>" +
         missedHtml +
         '<div style="margin-top:18px;"><button class="btn btn--primary" type="button" id="quizPlayAgainBtn">再抽 5 題練習</button></div>';
@@ -1025,6 +1083,11 @@
       '<div class="quiz-prompt-q">' +
       escapeHtml(q.prompt) +
       "</div>" +
+      (q.audioPrompt
+        ? '<div style="margin-top:14px;">' +
+          renderDialectAudioButton(q.audioPrompt, "▶ 點擊播放新加坡大埔腔原音") +
+          "</div>"
+        : "") +
       "</div>" +
       '<div class="quiz-options">' +
       q.options
@@ -1105,6 +1168,12 @@
         '<div style="margin-top:6px;">' +
         escapeHtml(q.target.analysis) +
         "</div>" +
+        (q.target.twAudio || q.target.sgAudio
+          ? '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">' +
+            renderDialectAudioButton(q.target.twAudio, "▶ 聽四縣腔原音") +
+            renderDialectAudioButton(q.target.sgAudio, "▶ 聽大埔腔原音") +
+            "</div>"
+          : "") +
         (q.target.verifyNote
           ? '<div class="compare-verify" style="margin-top:8px;">' + escapeHtml(q.target.verifyNote) + "</div>"
           : "") +
@@ -1364,8 +1433,14 @@
         "<strong>嚴格檢索結果：查無對應核實資料（查詢：「" +
         escapeHtml(q) +
         "」）</strong>" +
-        '<p class="muted" style="margin-top:8px;">依據本平台語料限定 RAG 原則，目前《客家話基礎會話課程》13 筆實地語料與本站田野典藏未收錄此項目，系統不會自行推測或生成未經確認的新加坡大埔腔發音。你可以前往「文化與語言」瀏覽目前已收錄的 13 筆教學語料。</p>' +
-        '<div style="margin-top:12px;"><button class="btn btn--outline btn--sm" type="button" data-page="culture">查看全部 13 筆實地語料 →</button></div>';
+        '<p class="muted" style="margin-top:8px;">依據本平台語料限定 RAG 原則，目前 ' +
+        CORPUS.length +
+        ' 筆實地語料與本站田野典藏未收錄此項目，系統不會自行推測或生成未經確認的新加坡大埔腔發音。你可以前往「文化與語言」瀏覽目前已收錄的 ' +
+        CORPUS.length +
+        " 筆教學語料與 26 組雙腔調真人發音。</p>" +
+        '<div style="margin-top:12px;"><button class="btn btn--outline btn--sm" type="button" data-page="culture">查看全部 ' +
+        CORPUS.length +
+        " 筆實地語料 →</button></div>";
       return;
     }
 
@@ -2050,6 +2125,373 @@
   }
 
   /* ------------------------------------------------------------------------
+     Scheme C: Interactive Singapore Hakka Explorer Quiz
+     ------------------------------------------------------------------------ */
+  const explorerState = {
+    index: 0,
+    scores: { chronicler: 0, archivist: 0, linguist: 0, builder: 0 },
+    completed: false,
+    resultKey: null
+  };
+
+  function resetExplorerQuiz() {
+    explorerState.index = 0;
+    explorerState.scores = { chronicler: 0, archivist: 0, linguist: 0, builder: 0 };
+    explorerState.completed = false;
+    explorerState.resultKey = null;
+    renderExplorerQuiz();
+  }
+
+  function renderExplorerQuiz() {
+    const mount = document.getElementById("explorerQuizMount");
+    const quizData = DATA.explorerQuiz;
+    if (!mount || !quizData) return;
+
+    if (explorerState.completed && explorerState.resultKey) {
+      const res = quizData.archetypes[explorerState.resultKey];
+      mount.innerHTML =
+        '<div class="explorer-result-card">' +
+        "<div>" +
+        '<span class="explorer-result-badge">' +
+        escapeHtml(res.code) +
+        "</span>" +
+        '<h3 class="explorer-result-title">你是：「' +
+        escapeHtml(res.title) +
+        "」</h3>" +
+        '<p class="explorer-result-desc">' +
+        escapeHtml(res.description) +
+        "</p>" +
+        '<div class="explorer-trait-list">' +
+        res.traits
+          .map(function (t) {
+            return '<span class="explorer-trait-chip"># ' + escapeHtml(t) + "</span>";
+          })
+          .join("") +
+        "</div>" +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+        '<button class="btn btn--outline btn--sm" type="button" id="explorerCopyBtn">複製結果文案分享</button>' +
+        '<button class="btn btn--outline btn--sm" type="button" id="explorerRestartBtn">重新測驗</button>' +
+        "</div>" +
+        '<div id="explorerShareStatus" class="explorer-share-status" aria-live="polite"></div>' +
+        "</div>" +
+        '<div class="explorer-rec-box">' +
+        "<h4>為你推薦的站內探索路線</h4>" +
+        '<div class="explorer-rec-actions">' +
+        '<button class="btn btn--primary btn--sm" type="button" data-page="' +
+        escapeHtml(res.primaryPage) +
+        '">' +
+        escapeHtml(res.primaryLabel) +
+        "</button>" +
+        '<button class="btn btn--outline btn--sm" type="button" data-page="' +
+        escapeHtml(res.secondaryPage) +
+        '">' +
+        escapeHtml(res.secondaryLabel) +
+        "</button>" +
+        "</div>" +
+        "</div>" +
+        "</div>";
+
+      const restartBtn = document.getElementById("explorerRestartBtn");
+      if (restartBtn) {
+        restartBtn.addEventListener("click", resetExplorerQuiz);
+      }
+
+      const copyBtn = document.getElementById("explorerCopyBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          const shareText =
+            "我在《客在心底的名字》測出我的新加坡客家文化探索角色是「" +
+            res.title +
+            "」！一起來聽 26 組臺新客語真人發音與實地故事：" +
+            window.location.origin +
+            window.location.pathname;
+          const statusEl = document.getElementById("explorerShareStatus");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(shareText)
+              .then(function () {
+                if (statusEl) statusEl.textContent = "已複製結果與網站連結，可直接貼至 LINE 或 IG 分享。";
+              })
+              .catch(function () {
+                if (statusEl) statusEl.textContent = shareText;
+              });
+          } else if (statusEl) {
+            statusEl.textContent = shareText;
+          }
+          trackEvent("explorer_quiz_share", { archetype: explorerState.resultKey, title: res.title });
+        });
+      }
+      return;
+    }
+
+    const questions = quizData.questions;
+    const current = questions[explorerState.index];
+    const pct = Math.round((explorerState.index / questions.length) * 100);
+
+    mount.innerHTML =
+      '<div class="explorer-progress-row">' +
+      "<span>" +
+      escapeHtml(current.scenario) +
+      "</span>" +
+      "<span>第 " +
+      (explorerState.index + 1) +
+      " / " +
+      questions.length +
+      " 題</span>" +
+      "</div>" +
+      '<div class="explorer-progress-track"><div class="explorer-progress-fill" style="width:' +
+      pct +
+      '%;"></div></div>' +
+      '<h3 class="explorer-question-title">' +
+      escapeHtml(current.question) +
+      "</h3>" +
+      '<div class="explorer-options">' +
+      current.options
+        .map(function (opt) {
+          return (
+            '<button class="explorer-option-btn" type="button" data-explorer-type="' +
+            escapeHtml(opt.type) +
+            '">' +
+            '<span class="explorer-option-tag">OPTION ' +
+            escapeHtml(opt.tag) +
+            "</span>" +
+            '<span class="explorer-option-text">' +
+            escapeHtml(opt.text) +
+            "</span>" +
+            "</button>"
+          );
+        })
+        .join("") +
+      "</div>";
+
+    mount.querySelectorAll("[data-explorer-type]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const picked = btn.dataset.explorerType;
+        if (explorerState.index === 0) {
+          trackEvent("explorer_quiz_start", { first_choice: picked });
+        }
+        if (explorerState.scores[picked] !== undefined) {
+          explorerState.scores[picked] += 1;
+        }
+        explorerState.index += 1;
+        if (explorerState.index >= questions.length) {
+          let bestKey = "chronicler";
+          let bestScore = -1;
+          Object.keys(explorerState.scores).forEach(function (k) {
+            if (explorerState.scores[k] > bestScore) {
+              bestScore = explorerState.scores[k];
+              bestKey = k;
+            }
+          });
+          explorerState.completed = true;
+          explorerState.resultKey = bestKey;
+          trackEvent("explorer_quiz_complete", {
+            archetype: bestKey,
+            title: quizData.archetypes[bestKey].title
+          });
+        }
+        renderExplorerQuiz();
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Scheme D-1: Interactive Singapore 11-Day Fieldwork Map
+     ------------------------------------------------------------------------ */
+  let activeMapPinId = "pin-chayang";
+
+  function renderFieldworkMap() {
+    const mount = document.getElementById("sgFieldworkMap");
+    const landmarks = DATA.mapLandmarks || [];
+    if (!mount || !landmarks.length) return;
+
+    const current =
+      landmarks.find(function (lm) {
+        return lm.id === activeMapPinId;
+      }) || landmarks[0];
+
+    const pinsHtml = landmarks
+      .map(function (lm) {
+        const isActive = lm.id === current.id;
+        return (
+          '<button class="sg-map-pin' +
+          (isActive ? " active" : "") +
+          '" type="button" style="left:' +
+          lm.x +
+          "%;top:" +
+          lm.y +
+          '%;" data-map-pin="' +
+          escapeHtml(lm.id) +
+          '" aria-label="' +
+          escapeHtml(lm.num + " " + lm.name) +
+          '" title="' +
+          escapeHtml(lm.name) +
+          '">' +
+          escapeHtml(lm.num) +
+          "</button>"
+        );
+      })
+      .join("");
+
+    const legendHtml = landmarks
+      .map(function (lm) {
+        const isActive = lm.id === current.id;
+        return (
+          '<button class="sg-map-chip' +
+          (isActive ? " active" : "") +
+          '" type="button" data-map-pin="' +
+          escapeHtml(lm.id) +
+          '">' +
+          escapeHtml(lm.num + " " + lm.name.split("（")[0].split("・")[0]) +
+          "</button>"
+        );
+      })
+      .join("");
+
+    mount.innerHTML =
+      '<div class="sg-map-canvas">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
+      '<span class="eyebrow" style="margin:0;">SINGAPORE FIELDWORK CARTOGRAPHY · 2026/08/11 – 08/21</span>' +
+      '<span style="font-size:11px;color:var(--ink-muted);font-family:var(--font-mono);">N ↑</span>' +
+      "</div>" +
+      '<div class="sg-map-svg-wrap">' +
+      '<svg class="sg-map-svg" viewBox="0 0 800 500" role="img" aria-label="新加坡本島與聖淘沙 11 天田野踏查示意地圖">' +
+      '<defs><pattern id="sgGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d5c8b0" stroke-width="0.7" opacity="0.55"/></pattern></defs>' +
+      '<rect width="800" height="500" rx="10" fill="#e9e0ce"/>' +
+      '<rect width="800" height="500" rx="10" fill="url(#sgGrid)"/>' +
+      '<text x="410" y="64" text-anchor="middle" fill="#8b7d6b" font-size="12" letter-spacing="4" font-family="sans-serif">JOHOR STRAIT · 柔佛海峽</text>' +
+      '<path d="M 96 250 C 110 210, 155 170, 225 145 C 295 120, 365 98, 435 104 C 510 110, 585 135, 650 165 C 715 195, 748 232, 730 270 C 712 308, 655 342, 585 362 C 515 382, 438 395, 360 385 C 285 375, 200 355, 145 318 C 110 294, 86 276, 96 250 Z" fill="#fcf8ef" stroke="#b28141" stroke-width="2.2"/>' +
+      '<path d="M 600 132 C 624 122, 662 126, 672 142 C 655 152, 622 152, 600 132 Z" fill="#f6f1e7" stroke="#c4b59e" stroke-width="1.4"/>' +
+      '<path d="M 342 414 C 365 405, 405 415, 412 436 C 392 448, 355 445, 342 414 Z" fill="#fcf8ef" stroke="#b28141" stroke-width="1.8"/>' +
+      '<text x="176" y="220" fill="#8b7d6b" font-size="11" font-family="sans-serif">西部・文禮</text>' +
+      '<text x="430" y="195" fill="#8b7d6b" font-size="11" font-family="sans-serif">中區・中央集水區</text>' +
+      '<text x="645" y="255" fill="#8b7d6b" font-size="11" font-family="sans-serif">東區・芽籠／樟宜</text>' +
+      '<text x="415" y="472" text-anchor="middle" fill="#8b7d6b" font-size="12" letter-spacing="4" font-family="sans-serif">SINGAPORE STRAIT · 新加坡海峽</text>' +
+      "</svg>" +
+      pinsHtml +
+      "</div>" +
+      '<div class="sg-map-legend" aria-label="快速切換地標">' +
+      legendHtml +
+      "</div>" +
+      "</div>" +
+      '<article class="sg-map-detail">' +
+      '<img class="sg-map-detail-img" src="' +
+      escapeHtml(current.image) +
+      '" alt="' +
+      escapeHtml(current.name) +
+      '">' +
+      '<div class="sg-map-detail-body">' +
+      '<div class="sg-map-detail-meta">' +
+      '<span class="badge">' +
+      escapeHtml(current.category) +
+      "</span>" +
+      "<span>" +
+      escapeHtml(current.date) +
+      " · " +
+      escapeHtml(current.area) +
+      "</span>" +
+      "</div>" +
+      "<h3>" +
+      escapeHtml(current.num + " · " + current.name) +
+      "</h3>" +
+      '<div style="font-size:var(--text-xs);color:var(--accent-brown);font-weight:600;">交流對象：' +
+      escapeHtml(current.people) +
+      "</div>" +
+      "<p>" +
+      escapeHtml(current.summary) +
+      "</p>" +
+      '<div style="margin-top:auto;padding-top:8px;">' +
+      '<button class="btn btn--outline btn--sm" type="button" data-open-inst="' +
+      escapeHtml(current.institutionId) +
+      '">開啟完整場域與交流檔案 →</button>' +
+      "</div>" +
+      "</div>" +
+      "</article>";
+
+    mount.querySelectorAll("[data-map-pin]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeMapPinId = btn.dataset.mapPin;
+        const picked = landmarks.find(function (l) {
+          return l.id === activeMapPinId;
+        });
+        if (picked) {
+          trackEvent("map_pin_select", { pin_id: picked.id, landmark: picked.name });
+        }
+        renderFieldworkMap();
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Scheme D-2: Video Voice Sampling Wall (Audio Highlights)
+     ------------------------------------------------------------------------ */
+  function renderAudioHighlights() {
+    const grid = document.getElementById("audioHighlightsGrid");
+    const items = DATA.audioHighlights || [];
+    if (!grid || !items.length) return;
+
+    grid.innerHTML = items
+      .map(function (item) {
+        return (
+          '<article class="audio-highlight-card">' +
+          '<div class="audio-highlight-top">' +
+          "<div>" +
+          '<span class="badge badge--done">' +
+          escapeHtml(item.tag) +
+          "</span>" +
+          '<h3 class="audio-highlight-title">' +
+          escapeHtml(item.title) +
+          "</h3>" +
+          "</div>" +
+          '<span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);white-space:nowrap;">' +
+          escapeHtml(item.duration) +
+          "</span>" +
+          "</div>" +
+          '<div style="font-size:var(--text-xs);color:var(--accent-brown);font-weight:600;">' +
+          escapeHtml(item.speaker) +
+          "</div>" +
+          '<blockquote class="audio-highlight-quote">' +
+          escapeHtml(item.quote) +
+          "</blockquote>" +
+          '<audio class="audio-highlight-player" controls preload="none" data-highlight-id="' +
+          escapeHtml(item.id) +
+          '" data-highlight-title="' +
+          escapeHtml(item.title) +
+          '" src="' +
+          escapeHtml(item.audioUrl) +
+          '"></audio>' +
+          '<div class="audio-highlight-meta">' +
+          "<span>來源：" +
+          escapeHtml(item.source) +
+          "</span>" +
+          "<span>實地影片原聲採樣 (.m4a)</span>" +
+          "</div>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    const players = grid.querySelectorAll("audio[data-highlight-id]");
+    players.forEach(function (audioEl) {
+      audioEl.addEventListener("play", function () {
+        if (activeAudio) {
+          activeAudio.pause();
+          activeAudio = null;
+        }
+        players.forEach(function (other) {
+          if (other !== audioEl && !other.paused) {
+            other.pause();
+          }
+        });
+        trackEvent("audio_highlight_play", {
+          highlight_id: audioEl.dataset.highlightId,
+          highlight_title: audioEl.dataset.highlightTitle
+        });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Scroll Reveal (Animate On Scroll via IntersectionObserver)
      ------------------------------------------------------------------------ */
   function refreshScrollReveal() {
@@ -2057,7 +2499,7 @@
     if (!activeSection) return;
 
     const targets = activeSection.querySelectorAll(
-      ".editorial-block, .spread-row, .toc-cell, .timeline-card, .institution-card, .story-card, .culture-card, .compare-card, .archive-card, .ai-card, .roadmap-panel"
+      ".editorial-block, .spread-row, .toc-cell, .timeline-card, .institution-card, .story-card, .culture-card, .compare-card, .archive-card, .ai-card, .roadmap-panel, .audio-highlight-card, .explorer-quiz-shell, .sg-map-layout"
     );
 
     if (!("IntersectionObserver" in window)) {
@@ -2099,12 +2541,15 @@
   function init() {
     applyLanguage("zh-Hant");
     renderHomePhotoMosaic();
+    renderExplorerQuiz();
     renderTeam();
+    renderFieldworkMap();
     renderTimeline();
     renderInstitutions();
     renderSiteVisits();
     renderStreetInterviews();
     renderFeaturedStory();
+    renderAudioHighlights();
     renderOtherStories();
     renderCultureThemes();
     renderCorpusStats();
